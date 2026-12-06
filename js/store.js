@@ -1,10 +1,10 @@
-// All data lives in this browser only (localStorage). Nothing is sent anywhere.
+// All data lives in this browser only (localStorage). Profiles and progress are never sent anywhere.
 import { uid } from './util.js';
 
 const KEY = 'sprout-garden-v1';
 
 function fresh() {
-  return { version: 1, settings: { pin: null, theme: 'christmas', sound: true }, children: {} };
+  return { version: 1, settings: { pin: null, theme: 'christmas', sound: true, voice: 'ai' }, children: {} };
 }
 
 let state;

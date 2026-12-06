@@ -8,6 +8,7 @@ import { applyLook, overlay, closeOverlay } from '../ui.js';
 import { ACTIVITIES, ZONES } from '../activities.js';
 import { rec, stage, STAGE_NAME, TIER_LABEL, MODE_LABEL, MODE_ICON, bestMode, stageIcon } from '../adaptive.js';
 import { THEME_LIST, INTERESTS } from '../theme.js';
+import { speak, resetVoice } from '../speech.js';
 
 const COLOURS = ['#ff7a59', '#ffbe0b', '#8bc34a', '#2a9d8f', '#3a86ff', '#8338ec', '#ff5d8f', '#6d6875'];
 
@@ -338,18 +339,29 @@ function settingsView(body) {
   const soundRow = h('div', { class: 'chips' });
   const drawSound = () => { soundRow.innerHTML = ''; [[true, '🔊 On'], [false, '🔇 Off']].forEach(([v, l]) => soundRow.append(h('button', { class: 'chip' + (s.sound === v ? ' on' : ''), onclick: () => { setSetting('sound', v); drawSound(); } }, l))); };
   drawSound();
+  const voiceRow = h('div', { class: 'chips' });
+  const drawVoice = () => {
+    voiceRow.innerHTML = '';
+    [['ai', '✨ Sprout\'s AI voice (natural, needs internet)'], ['device', '🔒 Device voice (works offline, fully private)']].forEach(([v, l]) =>
+      voiceRow.append(h('button', { class: 'chip' + ((s.voice || 'ai') === v ? ' on' : ''), onclick: () => { setSetting('voice', v); resetVoice(); drawVoice(); } }, l)));
+  };
+  drawVoice();
 
   body.append(h('h2', {}, 'Settings & privacy'),
     h('div', { class: 'card' }, h('h3', {}, 'Season theme'), h('p', { class: 'tiny muted' }, 'Christmas adds snow, Santa hats and festive pictures. Switch to Everyday after the holidays.'), themeRow),
     h('div', { class: 'card' }, h('h3', {}, 'Sound effects'), soundRow),
+    h('div', { class: 'card' }, h('h3', {}, 'Sprout\'s voice'),
+      h('p', { class: 'tiny muted' }, 'The AI voice is a natural British voice made by OpenAI text-to-speech. Only the words Sprout says are sent (never children\'s names), and each sentence is saved after the first time. If the internet drops, the device voice is used automatically.'),
+      voiceRow,
+      h('div', { class: 'row', style: { marginTop: '10px' } }, h('button', { class: 'btn btn-soft small', onclick: () => { resetVoice(); speak('Hello! I am Sprout. Listen carefully: n, igh, t. Night! Brilliant, you kept trying and you worked it out!'); } }, '🔊 Test voice'))),
     h('div', { class: 'card' }, h('h3', {}, 'Change teacher PIN'),
       h('button', { class: 'btn btn-soft small', onclick: () => { setSetting('pin', null); session.teacher = false; go('teacher', { tab: 'settings' }); } }, 'Set a new PIN')),
     h('div', { class: 'card privacy' },
       h('h3', {}, '🔐 Privacy & GDPR'),
       h('ul', {},
         h('li', {}, h('b', {}, 'Data minimisation: '), 'only a nickname/initials, learning preferences and progress are stored. No surnames, dates of birth, photos, diagnoses or other special category data are requested.'),
-        h('li', {}, h('b', {}, 'Stays on this device: '), 'everything is saved in this browser\'s local storage. There are no accounts, no server, no cookies, no analytics or tracking, and no third-party requests (the font is hosted with the app).'),
-        h('li', {}, h('b', {}, 'Read-aloud: '), 'uses the device\'s built-in voices, preferring on-device voices so text is not sent to an online voice service.'),
+        h('li', {}, h('b', {}, 'Stays on this device: '), 'all profiles and progress are saved in this browser\'s local storage. There are no accounts, no cookies and no analytics or tracking. The font is hosted with the app.'),
+        h('li', {}, h('b', {}, 'Read-aloud: '), 'with the AI voice on, only the sentence Sprout is about to say is sent (via this site\'s server) to OpenAI to make the audio. Children\'s names are removed first and no progress data is ever sent. Sprout\'s voice is AI-generated. Choose "Device voice" above to keep everything on the device.'),
         h('li', {}, h('b', {}, 'Right of access: '), 'export all data below at any time.'),
         h('li', {}, h('b', {}, 'Right to erasure: '), 'delete a single child from their page, or wipe everything below.'),
         h('li', {}, h('b', {}, 'Shared devices: '), 'the teacher area is PIN protected. Children only see nicknames.'),

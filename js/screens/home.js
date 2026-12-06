@@ -35,7 +35,7 @@ routes.pick = (app) => {
   }
   app.append(h('div', { class: 'footer-links' },
     h('button', { class: 'link', onclick: () => go('teacher') }, '🔒 Teacher area'),
-    h('span', { class: 'muted tiny' }, 'No accounts. All data stays on this device.')));
+    h('span', { class: 'muted tiny' }, 'No accounts. All data stays on this device. Sprout\'s voice is AI-generated.')));
   setTimeout(() => dance(app.querySelector('.sprout-wrap.wave'), 'dance-wiggle'), 400);
 };
 

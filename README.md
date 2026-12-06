@@ -23,14 +23,14 @@ It is currently **Christmas themed**. Switch it to *Everyday* in **Teacher area 
 | White Rose maths and science | Y2 blocks: place value, addition and subtraction, multiplication, money and shape. Y2 science: plants, living things, materials and animals. |
 | Read Write Inc. phonics | Sounds are organised by RWI Set 1, Set 2 and Set 3, with real and nonsense words. |
 | Coins to spend on skins and worlds | Coins are earned per round, with a "never-give-up" bonus for persistence. The shop sells 8 hats, 5 extras, 6 colours and 6 worlds. |
-| Character doing silly dances, standard English | Sprout dances on every success and when tapped. All speech is in standard British English, read aloud with on-device voices. |
+| Character doing silly dances, standard English | Sprout dances on every success and when tapped. All speech is in standard British English, using a natural AI voice (OpenAI text-to-speech) with the device's own voice as a fallback. |
 | Brain breaks, breathing and regulation | A feelings check-in opens each session. Three breathing exercises, silly moves, Move & learn and a calm corner are always one tap away. Breaks are offered after a set number of rounds, or after tricky questions, but never forced. |
 | PDA-friendly | Low-demand, invitational language ("Which one do you fancy? You choose!"). Choices everywhere, with a "Pick something else" option. |
 | Adaptive, not one-size-fits-all | See *Adaptive engine* below. |
 | Teacher questionnaire to build a profile | 13 quick questions: working levels, RWI set, focus length, demand sensitivity, sensory needs, read-aloud, button size, calming strategies and interests. |
 | Teacher sees each child's progress | Class overview, per-child report, how each child learns best, next steps, check-ins, saved diary sentences and a CSV export. |
 | Full National Curriculum, for Ofsted | A **curriculum map** page links every activity to NC statements and scheme blocks. |
-| GDPR | Nicknames only and no diagnoses. All data stays on the device: no server, no cookies, no tracking, no third-party requests. Data can be exported and deleted. |
+| GDPR | Nicknames only and no diagnoses. All profiles and progress stay on the device: no accounts, no cookies, no tracking. Data can be exported and deleted. With the AI voice on, only the sentence Sprout says is sent to OpenAI, never children's names or progress. The teacher can switch to the device voice to keep everything on the device. |
 
 ## Adaptive engine (`js/adaptive.js`)
 
@@ -55,6 +55,18 @@ It is a static site with no build step and no dependencies.
 - **Vercel:** import the GitHub repo, set the framework preset to **Other** and leave the build command empty. The output directory is the repo root. `vercel.json` adds security headers.
 - **Locally:** run any static server from the repo folder, for example `npx serve .` or `python3 -m http.server`, then open the address it prints.
 
+### Sprout's AI voice (OpenAI text-to-speech)
+
+1. In Vercel, go to **Project → Settings → Environment Variables** and add `OPENAI_API_KEY` with your OpenAI key. Redeploy afterwards.
+2. That's it. The game asks `/api/tts` (`api/tts.js`, a Vercel function) for each sentence. It uses `gpt-4o-mini-tts`, the **Sage** voice and the Sprout instructions, and returns an MP3.
+3. Vercel's CDN caches each sentence for a year, so each one is generated and paid for once, however many children hear it.
+4. Optional environment variables: `OPENAI_TTS_VOICE` (default `sage`) and `OPENAI_TTS_SPEED` (default `1`). After changing the voice, bump `TTS_VERSION` in `js/speech.js` so the cached clips refresh.
+5. **Set a monthly spending limit in your OpenAI account.** The voice endpoint is public, so anyone who finds the site could use it.
+
+If the key is missing or the internet is down, the game falls back to the device voice automatically. Teachers can choose the voice in **Settings & privacy**, which also has a **Test voice** button.
+
+For the school rollout, consider pre-generating all the fixed lines as MP3 files, so no text is sent to OpenAI while children are playing.
+
 **First use:** tap **Teacher set-up**, create a 4-digit PIN and add a child. Or tap **Just have a look (guest)**.
 
 ## Files
@@ -71,4 +83,6 @@ js/content/*.js       literacy, phonics, maths, science content
 js/screens/*.js       child screens, brain breaks, shop, teacher area
 js/character.js       Sprout (SVG), outfits, dances, shop catalogue
 js/store.js           local-only storage
+js/speech.js          read-aloud: AI voice with device-voice fallback
+api/tts.js            Vercel function: OpenAI text-to-speech (key stays on the server)
 ```
