@@ -65,16 +65,22 @@ function placeValue({ tier, mode }) {
   let local = 0;
   const vis = h('div', { class: 'b10-holder' });
   const chart = h('div', { class: 'pv-chart' });
+  const doneBtn = h('button', { class: 'btn btn-primary done-btn waiting', onclick: () => check() }, "✔ That's my number");
   function render() {
     vis.innerHTML = '';
     vis.append(baseTen(t, o));
     chart.innerHTML = `<div><b>Tens</b><span>${t}</span></div><div><b>Ones</b><span>${o}</span></div>`;
+    const ready = t + o > 0;
+    doneBtn.classList.toggle('waiting', !ready);
+    doneBtn.classList.toggle('ready', ready);
   }
   const btn = (label, fn) => h('button', { class: 'btn btn-soft pv-btn', onclick: () => { if (ctxRef.done) return; sfx.tap(); fn(); render(); } }, label);
   return {
     prompt: mode === 'hear' ? 'Listen to the number, then build it.' : `Build the number ${n} with tens and ones.`,
     say: `Build the number ${n}.`,
     bubble: 'Tap the buttons to add tens and ones.',
+    doIt: "Tap + ten and + one to build it. Then tap ✔ That's my number.",
+    reduceMsg: 'I have put the tens in for you.',
     hint: `${n} has ${T} tens and ${O} ones.`,
     stageMisses: () => local,
     moveIt: mode === 'do' ? `Jump once for every ten and clap once for every one!` : null,
@@ -86,15 +92,16 @@ function placeValue({ tier, mode }) {
         h('div', { class: 'pv-buttons' },
           btn('+ ten 🧱', () => { if (t < 9) t++; }), btn('+ one 🟧', () => { if (o < 9) o++; }),
           btn('− ten', () => { if (t > 0) t--; }), btn('− one', () => { if (o > 0) o--; })),
-        h('button', { class: 'btn btn-primary', onclick: check }, '✔ This is my number'),
+        doneBtn,
       );
       render();
     },
     reduce() { t = T; render(); },
-    model() { t = T; o = O; render(); ctxRef.bubble(`Here it is: ${T} tens and ${O} ones. Tap "This is my number".`); },
+    model() { t = T; o = O; render(); doneBtn.classList.add('glow'); ctxRef.bubble(`Here it is: ${T} tens and ${O} ones. Tap "That's my number".`); },
   };
   function check() {
     if (ctxRef.done) return;
+    if (t + o === 0) { ctxRef.bubble('First tap + ten and + one to build the number.'); ctxRef.say('First tap plus ten and plus one to build the number.'); return; }
     if (t === T && o === O) {
       const tgt = ctxRef && document.querySelector('.num-target');
       if (tgt) { tgt.textContent = n; tgt.classList.remove('muted'); }
@@ -122,6 +129,7 @@ function bonds({ tier, mode, child }) {
       prompt: `How many more to make ${total}? Fill the empty spaces.`,
       say: `There are ${have}. How many more to make ${total}? Tap the empty spaces to fill them.`,
       bubble: 'Tap each empty space!',
+      doIt: 'Tap each empty space.',
       hint: 'Tap every empty space, counting as you go.',
       mount(stage, ctx) {
         ctxRef = ctx;
@@ -144,6 +152,7 @@ function bonds({ tier, mode, child }) {
       model() { frames.cells.find((c) => !c.classList.contains('full') && !c.classList.contains('added'))?.classList.add('glow'); },
     };
     function askNumber() {
+      ctxRef.doIt('Now tap the number.');
       ctxRef.bubble(`The frame is full! So ${have} and how many make ${total}?`);
       ctxRef.say(`The frame is full! So ${have} and how many make ${total}?`);
       const opts = numberOptions(missing, 3, { min: 0, max: total });
@@ -151,7 +160,7 @@ function bonds({ tier, mode, child }) {
         options: opts.map((x) => ({ id: String(x), label: String(x) })), layout: 'numbers', correct: [String(missing)],
         reveal: `${have} + ${missing} = ${total}`, hint: 'Count the yellow ones you added.',
       });
-      item.reduce = sub.reduce;
+      item.reduce = sub.reduce; item.reduceMsg = null;
       item.model = sub.model;
       item.hint = 'Count the yellow ones you added.';
       after.append(h('div', { class: 'eq' }, `${have} + `, h('span', { class: 'blank-word' }, '?'), ` = ${total}`));
@@ -269,25 +278,38 @@ function numberLine({ tier, mode }) {
   let local = 0;
   const lineEl = h('div', { class: 'nline-wrap' });
   const hopsEl = h('div', { class: 'counter' });
-  const render = () => { lineEl.innerHTML = lineSVG(pos, pos === a ? null : pos); hopsEl.textContent = `Hops: ${Math.abs(pos - a) / step}`; };
+  let hereBtn;
+  const render = () => {
+    lineEl.innerHTML = lineSVG(pos, pos === a ? null : pos);
+    hopsEl.textContent = `Hops: ${Math.abs(pos - a) / step}`;
+    hereBtn?.classList.toggle('waiting', pos === a);
+    hereBtn?.classList.toggle('ready', pos !== a);
+  };
   const dir = op === '+' ? 1 : -1;
   return {
     prompt: q,
     say: `What is ${spoken}? Make the reindeer hop!`,
-    bubble: `Start at ${a}. Tap hop ${step === 10 ? 'in tens' : ''}!`,
-    hint: `${op === '+' ? 'Hop forwards' : 'Hop backwards'} ${step === 10 ? b / 10 + ' times (each hop is ten)' : b + ' times'}, then tap "Here!"`,
+    bubble: step === 10 ? `Start at ${a}. Tap Hop to jump in tens!` : `Start at ${a}. Tap Hop to jump!`,
+    doIt: "Tap Hop to jump. Then tap 📍 I'm there!",
+    reduceMsg: 'I did some hops for you. One more!',
+    hint: `${op === '+' ? 'Hop forwards' : 'Hop backwards'} ${step === 10 ? b / 10 + ' times (each hop is ten)' : b + ' times'}, then tap "I'm there!"`,
     stageMisses: () => local,
     moveIt: `Stand up and jump ${op === '+' ? 'forwards' : 'backwards'} ${step === 10 ? b / 10 : b} times as you count!`,
     mount(stage, ctx) {
       ctxRef = ctx;
+      hereBtn = h('button', { class: 'btn btn-primary done-btn', onclick: () => {
+        if (ctx.done) return;
+        if (pos === a) { ctx.bubble(`First tap Hop to make the reindeer jump.`); ctx.say('First tap Hop to make the reindeer jump.'); wobble(hopBtn); return; }
+        if (pos === ans) ctx.correct(`${a} ${op} ${b} = ${ans}`); else { local++; ctx.miss(`You did ${Math.abs(pos - a) / step} hops. We need ${step === 10 ? b / 10 : b}.`); }
+      } }, "📍 I'm there!");
+      const hopBtn = h('button', { class: 'btn btn-break hop-btn', onclick: () => { if (ctx.done) return; const np = pos + dir * step; if (np < lo || np > hi) { wobble(lineEl); return; } sfx.tap(); pos = np; render(); } }, op === '+' ? `Hop ➜ ${step === 10 ? '(+10)' : ''}` : `⟵ Hop ${step === 10 ? '(−10)' : ''}`);
       render();
       stage.append(lineEl, hopsEl, h('div', { class: 'row-center' },
         h('button', { class: 'btn btn-soft', onclick: () => { if (ctx.done) return; pos = a; render(); } }, '↺ Start again'),
-        h('button', { class: 'btn btn-soft hop-btn', onclick: () => { if (ctx.done) return; const np = pos + dir * step; if (np < lo || np > hi) { wobble(lineEl); return; } sfx.tap(); pos = np; render(); } }, op === '+' ? `Hop ➜ ${step === 10 ? '(+10)' : ''}` : `⟵ Hop ${step === 10 ? '(−10)' : ''}`),
-        h('button', { class: 'btn btn-primary', onclick: () => { if (ctx.done) return; if (pos === ans) ctx.correct(`${a} ${op} ${b} = ${ans}`); else { local++; ctx.miss(`You did ${Math.abs(pos - a) / step} hops. We need ${step === 10 ? b / 10 : b}.`); } } }, '📍 Here!')));
+        hopBtn, hereBtn));
     },
     reduce() { pos = a + dir * step * Math.max(0, (step === 10 ? b / 10 : b) - 1); render(); ctxRef.bubble('I did some hops for you. One more!'); },
-    model() { pos = ans; render(); ctxRef.bubble('Here! Now tap "Here!"'); },
+    model() { pos = ans; render(); hereBtn.classList.add('glow'); ctxRef.bubble('Here! Now tap "I\'m there!"'); },
   };
 }
 
@@ -311,6 +333,8 @@ function groups({ tier, mode, child }) {
       prompt: `Put ${per} in each ${word}.`,
       say: `Make equal groups. Put ${per} in each ${word}.`,
       bubble: `Tap a ${word} to drop one in.`,
+      doIt: `Tap a ${word} to drop one in.`,
+      reduceMsg: 'I dropped one in for you.',
       hint: `Each ${word} needs exactly ${per}.`,
       stageMisses: () => local,
       mount(stage, ctx) {
@@ -336,6 +360,7 @@ function groups({ tier, mode, child }) {
     };
     function ask() {
       local = 0;
+      ctxRef.doIt('Now tap the number.');
       ctxRef.bubble(`Equal groups! Now count in ${per}s. How many altogether?`);
       ctxRef.say(`Equal groups! Now count in ${per}s. How many altogether?`);
       [...row.children].forEach((s, i) => s.append(h('span', { class: 'skip-label' }, String(per * (i + 1)))));
@@ -343,7 +368,7 @@ function groups({ tier, mode, child }) {
         options: numberOptions(total, 3, { min: 1, max: 100, near: [total + per, total - per] }).map((v) => ({ id: String(v), label: String(v) })),
         layout: 'numbers', correct: [String(total)], reveal: `${g} groups of ${per} = ${total}. ${g} × ${per} = ${total}`,
       });
-      item.reduce = sub.reduce;
+      item.reduce = sub.reduce; item.reduceMsg = null;
       item.model = sub.model;
       item.hint = `Count in ${per}s: ${Array.from({ length: g }, (_, i) => per * (i + 1)).join(', ')}.`;
       sub.mount(after, ctxRef);
@@ -412,7 +437,10 @@ function money({ tier, mode, child }) {
   const purse = h('div', { class: 'purse' });
   const totalEl = h('div', { class: 'counter' });
   const sum = () => inPurse.reduce((s, c) => s + c, 0);
+  let payBtn;
   function render() {
+    payBtn?.classList.toggle('waiting', !inPurse.length);
+    payBtn?.classList.toggle('ready', inPurse.length > 0);
     purse.innerHTML = '';
     if (!inPurse.length) purse.append(h('span', { class: 'muted' }, 'Purse is empty'));
     inPurse.forEach((c, i) => { const b = coinEl(c, 'button'); b.onclick = () => { if (ctxRef.done) return; inPurse.splice(i, 1); sfx.tap(); render(); }; purse.append(b); });
@@ -422,6 +450,8 @@ function money({ tier, mode, child }) {
     prompt: `The ${toy} costs ${price}p. Pay exactly ${price}p.`,
     say: `This toy costs ${price}p. Tap coins to pay exactly ${price}p.`,
     bubble: 'Tap a coin to put it in the purse.',
+    doIt: 'Tap coins to put them in the purse. Then tap 🛒 Pay.',
+    reduceMsg: 'I put the first coin in for you.',
     hint: `Start with the biggest coin you can, then add smaller coins until you have ${price}p.`,
     stageMisses: () => local,
     mount(stage, ctx) {
@@ -429,17 +459,18 @@ function money({ tier, mode, child }) {
       const bank = h('div', { class: 'coin-bank' });
       coinsAvail.forEach((c) => { const b = coinEl(c, 'button'); b.onclick = () => { if (ctx.done) return; sfx.coin(); inPurse.push(c); render(); }; bank.append(b); });
       stage.append(h('div', { class: 'price-tag' }, h('span', { class: 'pic-big' }, toy), h('span', { class: 'tag' }, `${price}p`)),
-        bank, h('div', { class: 'purse-label' }, '👛 Purse (tap a coin to take it out)'), purse, totalEl,
-        h('button', { class: 'btn btn-primary', onclick: () => {
+        bank, h('div', { class: 'purse-label' }, '👛 Purse (tap a coin to take it out)'), purse,
+        h('div', { class: 'pay-row' }, totalEl, payBtn = h('button', { class: 'btn btn-primary done-btn', onclick: () => {
           if (ctx.done) return;
           const s = sum();
+          if (!s) { ctx.bubble('First tap the coins to put them in the purse.'); ctx.say('First tap the coins to put them in the purse.'); return; }
           if (s === price) ctx.correct(`${inPurse.join('p + ')}p = ${price}p.`);
           else { local++; ctx.miss(s > price ? `That is ${s}p – a bit too much. Take a coin out.` : `That is ${s}p. We need ${price - s}p more.`); }
-        } }, '🛒 Pay'));
+        } }, '🛒 Pay')));
       render();
     },
     reduce() { inPurse.length = 0; let left = price; for (const c of [...coinsAvail].reverse()) if (left >= c && left - c >= 0) { inPurse.push(c); left -= c; break; } render(); ctxRef.bubble('I put the first coin in for you.'); },
-    model() { inPurse.length = 0; let left = price; for (const c of [...coinsAvail].reverse()) while (left >= c) { inPurse.push(c); left -= c; } render(); ctxRef.bubble('Here are the coins. Tap "Pay"!'); },
+    model() { inPurse.length = 0; let left = price; for (const c of [...coinsAvail].reverse()) while (left >= c) { inPurse.push(c); left -= c; } render(); payBtn.classList.add('glow'); ctxRef.bubble('Here are the coins. Tap "Pay"!'); },
   };
 }
 
@@ -496,18 +527,31 @@ function shapes({ tier, mode }) {
       prompt: `Tap each side of the ${name} to count them.`,
       say: `Tap each side of the ${name} to count them.`,
       hint: 'Sides are the straight edges. Tap each one once.',
+      doIt: 'Tap each side of the shape.',
+      reduceMsg: 'I have counted one side for you.',
       mount(stage, ctx) {
         ctxRef = ctx;
         const box = h('div', { class: 'shape-big tap-sides', html: shapeSVG(name, fill, { sideTaps: true }) });
+        const svg = box.querySelector('svg');
         box.querySelectorAll('.side').forEach((l) => l.addEventListener('click', () => {
           if (tapped.has(l.dataset.i) || ctx.done) return;
           tapped.add(l.dataset.i);
           sfx.pop();
-          l.setAttribute('stroke', '#ffbe0b');
+          // a counted side turns a bold colour (never the shape's own colour) and gets its number
+          l.classList.remove('side-glow');
+          l.classList.add('counted');
+          const x = (+l.getAttribute('x1') + +l.getAttribute('x2')) / 2;
+          const y = (+l.getAttribute('y1') + +l.getAttribute('y2')) / 2;
+          const lab = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          lab.setAttribute('x', x + (x - 50) * 0.22); lab.setAttribute('y', y + (y - 50) * 0.22 + 4);
+          lab.setAttribute('class', 'side-num');
+          lab.textContent = tapped.size;
+          svg.append(lab);
           counter.textContent = `Sides counted: ${tapped.size}`;
           if (tapped.size === n) {
             const sub = choiceItem({ options: numberOptions(n, 3, { min: 3, max: 8 }).map((v) => ({ id: String(v), label: String(v) })), layout: 'numbers', correct: [String(n)], reveal: `A ${name} has ${n} sides.` });
-            item.reduce = sub.reduce; item.model = sub.model;
+            item.reduce = sub.reduce; item.reduceMsg = null; item.model = sub.model;
+            ctx.doIt('Now tap the number.');
             ctx.bubble(`So how many sides does a ${name} have?`);
             ctx.say(`So how many sides does a ${name} have?`);
             sub.mount(after, ctx);
@@ -515,7 +559,8 @@ function shapes({ tier, mode }) {
         }));
         stage.append(box, counter, after);
       },
-      model() { document.querySelectorAll('.side').forEach((l) => { if (!tapped.has(l.dataset.i)) l.setAttribute('stroke', 'rgba(255,190,11,.5)'); }); },
+      reduce() { [...document.querySelectorAll('.tap-sides .side')].find((l) => !tapped.has(l.dataset.i))?.dispatchEvent(new MouseEvent('click')); },
+      model() { document.querySelectorAll('.tap-sides .side').forEach((l) => { if (!tapped.has(l.dataset.i)) l.classList.add('side-glow'); }); },
     };
     return item;
   }

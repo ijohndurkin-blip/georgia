@@ -41,6 +41,7 @@ function growPlant({ tier, mode, used }) {
     prompt: `Give the seed what it needs to grow. Find ${needs.length} things!`,
     say: `Give the seed what it needs to grow. Find ${needs.length} things.`,
     hint: 'What does a plant drink? What does it need from the sun?',
+    doIt: `Tap the ${needs.length} things a plant needs.`,
     stageMisses: () => local,
     moveIt: mode === 'do' ? 'Curl up small like a seed, then slowly grow up tall like a plant!' : null,
     mount(stage, ctx) {
@@ -61,7 +62,7 @@ function growPlant({ tier, mode, used }) {
             plant.querySelector('.plant-pic').textContent = PLANT_STAGES[Math.min(4, Math.round((given / needs.length) * 4))];
             plant.classList.remove('grow'); void plant.offsetWidth; plant.classList.add('grow');
             if (given === needs.length) ctx.correct(`Plants need ${needs.map((n) => n.w).join(', ')}${tier === 1 ? ' (and warmth too)' : ''}.`);
-            else ctx.bubble('Look, it is growing! What else does it need?');
+            else { ctx.bubble('Look, it is growing! What else does it need?'); ctx.doIt(`Tap ${needs.length - given} more thing${needs.length - given > 1 ? 's' : ''} a plant needs.`); }
           } else {
             b.classList.add('dim');
             local++;

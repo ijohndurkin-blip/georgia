@@ -68,7 +68,7 @@ routes.checkin = (app) => {
     h('h1', {}, text),
     h('div', { class: 'feel-grid' }, ...FEEL.map((f) => h('button', { class: 'feel', onclick: () => choose(f) }, h('span', { class: 'feel-e' }, f.e), h('span', {}, f.t)))),
     h('button', { class: 'link', onclick: () => go('hub') }, 'Skip')));
-  say(text);
+  say(text + ' Tap a face.');
   function choose(f) {
     sfx.tap();
     child.feelings.push({ t: Date.now(), f: f.id });
@@ -78,9 +78,9 @@ routes.checkin = (app) => {
     const msg = { tired: 'Thank you for telling me. Shall we wake our bodies up with some silly moves first?', worried: 'Thank you for telling me. Shall we do some slow breathing together first?', wiggly: 'Thank you for telling me. Shall we get the wiggles out first?', cross: 'Thank you for telling me. It is OK to feel cross. Shall we do some calm breathing first?' }[f.id];
     overlay(h('div', { class: 'center' }, sproutEl(child, 'small'), h('p', { class: 'lead' }, msg),
       h('div', { class: 'row-center wrap' },
-        h('button', { class: 'btn btn-break', onclick: () => go('breaks', { back: 'hub' }) }, '🌬️ Yes, a brain break'),
+        h('button', { class: 'btn btn-primary huge cta', onclick: () => go('breaks', { back: 'hub' }) }, '🌬️ Yes, a brain break'),
         h('button', { class: 'btn btn-soft', onclick: () => { closeOverlay(); go('hub'); } }, 'No thanks, let\'s play'))));
-    say(msg);
+    say(msg + ' Tap the green button for a brain break, or tap No thanks to play.');
   }
 };
 
@@ -94,7 +94,7 @@ routes.hub = (app) => {
   app.append(topbar(child, { home: false, title: theme().title }));
   const idea = suggest(child, ACTIVITIES);
   const iz = zone(idea.subject);
-  const greet = pick(theme().hello) + (child.profile.choices ? ' You choose what we do!' : ' What shall we do?');
+  const greet = pick(theme().hello) + (child.profile.choices ? ' You choose what we do!' : ' What shall we do?') + ` Tap the green Let's go button to play my idea, or tap a picture.`;
 
   // Sprout and the speech bubble
   const b = h('div', { class: 'bubble hub-bubble', 'aria-live': 'polite' }, h('span', {}, greet), sayBtn(greet, 'Hear Sprout again'));
@@ -198,7 +198,7 @@ routes.zone = (app, { subject }) => {
   app.append(topbar(child, { title: (z.kidIcon === '123' ? '🔢' : z.kidIcon) + ' ' + z.kid }));
   const acts = ACTIVITIES.filter((a) => a.subject === subject);
   const idea = suggest(child, acts);
-  const intro = child.profile.choices ? 'Which one do you fancy? You choose!' : 'Pick an activity.';
+  const intro = (child.profile.choices ? 'Which one do you fancy? You choose!' : 'Pick an activity.') + ' Tap a game to play it.';
   app.append(h('div', { class: 'zone-head' }, sproutEl(child, 'small'), bubble(intro)));
   app.append(h('div', { class: 'act-grid' }, ...acts.map((a) => {
     const r = child.mastery[a.id];

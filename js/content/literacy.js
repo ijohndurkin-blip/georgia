@@ -60,6 +60,7 @@ function sentenceBuilder({ tier, mode, used }) {
       const endStep = () => {
         after.innerHTML = '';
         item.resetLocal();
+        ctx.doIt('Tap how the sentence should end.');
         ctx.bubble('Lovely order! How should the sentence end?');
         ctx.say('Lovely order! How should the sentence end?');
         const opts = tier === 1 ? ['.', '?'] : ['.', '?', '!'];
@@ -85,16 +86,19 @@ function sentenceBuilder({ tier, mode, used }) {
         });
         after.append(row);
         item.hint = 'This sentence tells us something. Telling sentences end with a full stop.';
+        item.reduceMsg = null;
         item.reduce = () => { const w = opts.filter((m) => m !== '.' && !btns[m].classList.contains('dim')); if (w.length) btns[pick(w)].classList.add('dim'); };
         item.model = () => btns['.'].classList.add('glow');
       };
       if (!needsCap) { endStep(); return; }
       // capital letter step: tap the word that needs a capital letter
+      ctx.doIt('Tap the word that needs a capital letter.');
       ctx.bubble('Great order! Now tap the word that needs a capital letter.');
       ctx.say('Great order! Now tap the word that needs a capital letter.');
       after.append(h('div', { class: 'cap-tip' }, 'Aa 👆 Tap the word that needs a capital letter'));
       item.hint = 'Every sentence starts with a capital letter. Which word is at the start?';
       item.reduce = () => {};
+      item.reduceMsg = 'Look at the very first word.';
       item.model = () => slotEls[0].classList.add('glow');
       slotEls.forEach((el, i) => {
         el.classList.add('tappable');
@@ -205,6 +209,7 @@ function nounPhrase({ tier, mode, used }) {
 
   function finishOrWith() {
     if (tier === 3 && !withPart) {
+      ctxRef.doIt('Tap a "with" ending.');
       ctxRef.bubble('Ooh! Can you add even more detail? Pick a "with" ending.');
       ctxRef.say('Can you add even more detail? Pick a with ending.');
       bank.innerHTML = '';
@@ -223,6 +228,7 @@ function nounPhrase({ tier, mode, used }) {
     prompt: need === 1 ? `Pick a describing word for the ${noun.n}.` : `Pick two describing words for the ${noun.n}.`,
     say: need === 1 ? `Pick a describing word for the ${noun.n}.` : `Pick two describing words for the ${noun.n}.`,
     hint: 'Describing words (adjectives) tell us what something is like – its size, colour or how it looks.',
+    doIt: need === 1 ? 'Tap a describing word.' : 'Tap two describing words.',
     moveIt: mode === 'do' ? 'Can you use your body to show the describing word you pick?' : null,
     mount(stage, ctx) {
       ctxRef = ctx;
@@ -243,7 +249,7 @@ function nounPhrase({ tier, mode, used }) {
           if (chosen.length >= need) {
             btns.forEach((x) => { if (!x.classList.contains('good')) x.classList.add('dim'); });
             setTimeout(finishOrWith, 500);
-          } else ctx.bubble('Lovely! Pick one more describing word.');
+          } else { ctx.bubble('Lovely! Pick one more describing word.'); ctx.doIt('Tap one more describing word.'); }
         };
         btns.push(b);
         b._wd = wd;
@@ -394,6 +400,7 @@ function diaryBuilder({ tier, mode, child }) {
     prompt: 'Build your diary entry from the word bank.',
     say: 'Let\'s build a diary entry, as if we are William. Pick from the word bank.',
     hint: 'A diary uses "I", the past tense (what already happened) and says how I felt.',
+    doIt: 'Tap a card from the word bank.',
     stageMisses: () => local,
     mount(stage, ctx) { ctxRef = ctx; stageRef = stage; stage.append(page, ask, bank); renderPage(); step(0); },
   };

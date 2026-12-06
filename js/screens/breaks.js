@@ -40,12 +40,17 @@ export function breakMenu(holder, child, onDone) {
     say('Brain break. What would help your body right now? You choose.');
   }
 
+  let readyBtn = null;
   function shell(title, body) {
     holder.innerHTML = '';
+    readyBtn = h('button', { class: 'btn btn-primary', onclick: () => finish(true) }, 'I feel ready ✔');
     holder.append(h('h2', { class: 'center' }, title), body,
-      h('div', { class: 'row-center' },
-        h('button', { class: 'btn btn-soft', onclick: menu }, '↩ Other breaks'),
-        h('button', { class: 'btn btn-primary', onclick: () => finish(true) }, 'I feel ready ✔')));
+      h('div', { class: 'row-center' }, readyBtn, h('button', { class: 'btn btn-soft', onclick: menu }, '↩ Other breaks')));
+  }
+  /** The break has finished: say so, and make "I feel ready" the one obvious thing to tap. */
+  function ended(text) {
+    readyBtn?.classList.add('huge', 'cta');
+    say(text + ' Tap the green I feel ready button when you are ready.');
   }
 
   function start(id) {
@@ -60,7 +65,7 @@ export function breakMenu(holder, child, onDone) {
     shell(title, h('div', { class: 'breath' }, visual, label, count));
     let r = 0;
     const cycle = () => {
-      if (r >= rounds) { label.textContent = 'Well done. Notice how your body feels now.'; say('Well done. Notice how your body feels now.'); return; }
+      if (r >= rounds) { label.textContent = 'Well done. Notice how your body feels now.'; ended('Well done. Notice how your body feels now.'); return; }
       r++;
       count.textContent = `Breath ${r} of ${rounds}`;
       label.textContent = inWords; say(inWords); onIn();
@@ -103,7 +108,7 @@ export function breakMenu(holder, child, onDone) {
     const tick = (t) => {
       if (!t0) t0 = t;
       const el = t - t0;
-      if (el >= total) { label.textContent = 'Well done. You made a whole star!'; say('Well done. You made a whole star!'); return; }
+      if (el >= total) { label.textContent = 'Well done. You made a whole star!'; ended('Well done. You made a whole star!'); return; }
       const i = Math.floor(el / EDGE);
       const f = (el % EDGE) / EDGE;
       const a = seq[i]; const b = seq[i + 1];
@@ -136,7 +141,7 @@ export function breakMenu(holder, child, onDone) {
     shell('🕺 Silly moves with Sprout', h('div', { class: 'moves' }, sp, txt, ring));
     let i = 0;
     const nextMove = () => {
-      if (i >= MOVES.length) { txt.textContent = 'Phew! Now take one big, slow breath. 😌'; say('Phew! Now take one big, slow breath.'); return; }
+      if (i >= MOVES.length) { txt.textContent = 'Phew! Now take one big, slow breath. 😌'; ended('Phew! Now take one big, slow breath.'); return; }
       const m = MOVES[i++];
       txt.innerHTML = `<span class="move-emoji">${m.e}</span> ${m.t}`;
       say(m.t);
@@ -169,7 +174,7 @@ export function breakMenu(holder, child, onDone) {
     shell('🤸 Move & learn', h('div', { class: 'learnmove' }, card, btn));
     let i = 0;
     const show = () => {
-      if (i >= CARDS.length) { card.innerHTML = '<div class="lm-emoji">🌟</div><div>Amazing moving and learning!</div>'; btn.remove(); say('Amazing moving and learning!'); return; }
+      if (i >= CARDS.length) { card.innerHTML = '<div class="lm-emoji">🌟</div><div>Amazing moving and learning!</div>'; btn.remove(); ended('Amazing moving and learning!'); return; }
       const c = CARDS[i++];
       card.innerHTML = `<div class="lm-emoji">${c.e}</div><div class="lm-text">${c.t}</div>${c.count ? '<div class="lm-count"></div>' : ''}${c.ans ? `<div class="lm-ans hidden">${c.ans}</div>` : ''}`;
       say(c.t);
@@ -214,8 +219,8 @@ routes.breaks = (app, { back = 'hub' } = {}) => {
   breakMenu(holder, child, () => {
     holder.innerHTML = '';
     holder.append(h('div', { class: 'center' }, sproutEl(child, 'big'), h('h2', {}, 'Welcome back! 🌟'), h('p', {}, 'Ready when you are.'),
-      h('button', { class: 'btn btn-primary huge', onclick: () => go(back) }, 'Back to the garden ➜')));
-    say('Welcome back! Ready when you are.');
+      h('button', { class: 'btn btn-primary huge cta', onclick: () => go(back) }, 'Back to the garden ➜')));
+    say('Welcome back! Tap the big green button to go back to your garden.');
   });
 };
 

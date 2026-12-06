@@ -96,6 +96,11 @@ export function stopSpeech() {
   }
 }
 
+/** True while Sprout is still talking (so reminders never talk over a question). */
+export function isSpeaking() {
+  return !!((synth && (synth.speaking || synth.pending)) || (audio && audio.src && !audio.paused && !audio.ended));
+}
+
 /** For the teacher settings page: re-enable the AI voice after it was switched off by failures. */
 export function resetVoice() { aiFailures = 0; }
 

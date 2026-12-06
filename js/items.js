@@ -8,6 +8,7 @@ import { sfx } from './sfx.js';
 export function choiceItem(spec) {
   const buttons = new Map();
   return {
+    doIt: spec.layout === 'numbers' ? 'Tap the right number.' : 'Tap the right answer.',
     ...spec,
     mount(stage, ctx) {
       if (spec.visual) stage.append(spec.visual instanceof Node ? spec.visual : h('div', { class: 'visual', html: spec.visual }));
@@ -61,6 +62,8 @@ export function orderItem(spec) {
   const n = spec.answers[0].length;
 
   const item = {
+    reduceMsg: 'I have put the next one in for you.',
+    doIt: spec.cls === 'sounds' ? 'Tap the sounds in the right order.' : 'Tap the words in the right order.',
     ...spec,
     stageMisses: () => localMiss,
     resetLocal() { localMiss = 0; },
@@ -176,6 +179,7 @@ export function sortItem(spec) {
   let ctxRef;
   let cardEl;
   const item = {
+    doIt: 'Tap the box it goes in.',
     ...spec,
     stageMisses: () => localMiss,
     mount(stage, ctx) {
