@@ -43,8 +43,7 @@ function pinGate(app, onOk) {
   }
   draw();
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'];
-  app.append(h('div', { class: 'card center pin-card' },
-    logoLink('mid'),
+  app.append(logoLink('corner'), h('div', { class: 'card center pin-card' },
     h('h1', {}, '🔒 Teacher area'), msg, dots,
     h('div', { class: 'keypad' }, ...keys.map((k) => (k ? h('button', { class: 'key', onclick: () => press(k) }, k) : h('span')))),
     h('div', { class: 'row-center wrap' },

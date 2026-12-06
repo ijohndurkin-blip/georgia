@@ -20,7 +20,7 @@ routes.pick = (app) => {
   const head = h('div', { class: 'pick-head' },
     sproutEl(null, 'big wave'),
     h('div', {}, h('h1', { class: 'title' }, theme().title), h('p', { class: 'lead' }, list.length ? 'Who is playing today? Tap your Sprout!' : 'Hello! I am Sprout. Let\'s get started.')));
-  app.append(logoLink('big'), head);
+  app.append(logoLink('corner'), head);
   if (list.length) {
     app.append(h('div', { class: 'pick-grid' }, ...list.map((c) =>
       h('button', { class: 'pick-tile', style: { '--tile': c.colour }, onclick: () => startChild(c.id) },
