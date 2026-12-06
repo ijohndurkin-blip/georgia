@@ -1,0 +1,121 @@
+// Shared UI pieces: top bar, Sprout, speech bubble, overlays and the background world.
+import { h, rand } from './util.js';
+import { sproutSVG } from './character.js';
+import { go, session } from './nav.js';
+import { getChild, settings } from './store.js';
+import { theme } from './theme.js';
+import { speak } from './speech.js';
+import { setQuiet, sfx } from './sfx.js';
+
+export const currentChild = () => (session.childId ? getChild(session.childId) : null);
+
+/** Speak if this child has read-aloud switched on (or if forced). */
+export function say(text, force = false) {
+  const c = currentChild();
+  if (force || !c || c.profile.readAloud) speak(text);
+}
+
+export function sproutEl(child, cls = '') {
+  const w = child ? child.wearing : { hat: theme().id === 'christmas' ? 'hat-santa' : 'hat-none' };
+  return h('div', { class: 'sprout-wrap ' + cls, html: sproutSVG(w) });
+}
+
+export function bubble(text, cls = '') {
+  return h('div', { class: 'bubble ' + cls, 'aria-live': 'polite' }, text);
+}
+
+export function setBubble(el, text) {
+  if (!el) return;
+  el.textContent = text;
+  el.classList.remove('pop');
+  void el.offsetWidth;
+  el.classList.add('pop');
+}
+
+// ---------- background world ----------
+const WORLD_DECOR = {
+  snow: ['🎄', '⛄', '🎁', '🌲', '🎄'],
+  night: ['🌙', '🦉', '🌳', '✨', '🌳'],
+  meadow: ['🌻', '🌷', '🐝', '🌼', '🦋'],
+  sea: ['🐠', '🐙', '🫧', '🐚', '🐟'],
+  candy: ['🍭', '🧁', '🍬', '🍩', '☁️'],
+  space: ['🪐', '🚀', '⭐', '🌍', '☄️'],
+};
+
+export function currentWorld() {
+  const c = currentChild();
+  const w = c?.world || 'world-' + theme().defaultWorld;
+  return w.replace('world-', '');
+}
+
+export function applyLook() {
+  const c = currentChild();
+  const world = currentWorld();
+  const calm = !!c?.profile.calm || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.className = `world-${world} ${calm ? 'calm' : ''} ${c?.profile.bigButtons ? 'big' : ''}`;
+  setQuiet(!!c?.profile.calm);
+  const scene = document.getElementById('scene');
+  scene.innerHTML = '';
+  const deco = WORLD_DECOR[world] || [];
+  deco.forEach((e, i) => {
+    scene.append(h('span', { class: 'deco', style: { left: `${4 + i * 22}%`, fontSize: `${rand(44, 70)}px` } }, e));
+  });
+  scene.append(h('div', { class: 'ground' }));
+  if (!calm && (world === 'snow' || world === 'space' || world === 'night' || world === 'sea')) {
+    const n = world === 'snow' ? 28 : 18;
+    for (let i = 0; i < n; i++) {
+      scene.append(h('span', {
+        class: 'flake',
+        style: { left: `${rand(0, 100)}%`, animationDuration: `${rand(9, 18)}s`, animationDelay: `-${rand(0, 18)}s`, fontSize: `${rand(10, 22)}px` },
+      }, world === 'snow' ? '❄' : world === 'sea' ? '○' : '✦'));
+    }
+  }
+  document.title = theme().title;
+}
+
+// ---------- top bar ----------
+export function coinPill(child) {
+  return h('div', { class: 'coins', title: 'Coins' }, h('span', { class: 'coin-ico' }, '🪙'), h('b', { class: 'coin-num' }, child.coins));
+}
+
+export function refreshCoins(child) {
+  document.querySelectorAll('.coin-num').forEach((n) => { n.textContent = child.coins; });
+}
+
+export function topbar(child, { home = true, title = '' } = {}) {
+  const mini = h('div', { class: 'mini-sprout', html: sproutSVG(child.wearing) });
+  return h('header', { class: 'topbar' },
+    h('div', { class: 'who' }, mini, h('span', { class: 'who-name' }, child.nickname)),
+    title ? h('div', { class: 'tb-title' }, title) : h('div', { class: 'tb-title' }),
+    h('div', { class: 'tb-right' },
+      coinPill(child),
+      h('button', { class: 'btn btn-break small', onclick: () => go('breaks', { back: 'hub' }), 'aria-label': 'Brain break' }, '🌬️ Break'),
+      home ? h('button', { class: 'btn btn-soft small', onclick: () => go('hub'), 'aria-label': 'Garden' }, '🏡') : null,
+    ),
+  );
+}
+
+// ---------- overlay ----------
+export function overlay(content, { cls = '' } = {}) {
+  const o = document.getElementById('overlay');
+  o.innerHTML = '';
+  o.className = 'show ' + cls;
+  o.append(h('div', { class: 'panel card' }, content));
+  return o;
+}
+export function closeOverlay() {
+  const o = document.getElementById('overlay');
+  o.innerHTML = '';
+  o.className = '';
+}
+
+/** Floating "+5" coin animation. */
+export function coinBurst(n) {
+  sfx.coin();
+  const b = h('div', { class: 'coin-burst' }, `+${n} 🪙`);
+  document.body.append(b);
+  setTimeout(() => b.remove(), 1600);
+}
+
+export function themeTitle() { return theme().title; }
+export function isChristmas() { return settings().theme === 'christmas'; }
