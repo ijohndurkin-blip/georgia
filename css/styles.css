@@ -60,6 +60,16 @@ p { margin: .4em 0; }
 @keyframes fall { to { transform: translateY(110vh) translateX(40px) rotate(180deg); } }
 body.calm #scene .flake { display: none; }
 
+/* snowfall: slow, soft and layered for depth; each flake has a faint blue edge so it shows on the pale sky */
+#scene .snow { position: absolute; top: -60px; animation: snowfall linear infinite; will-change: transform; }
+#scene .snow > span { display: block; animation: sway ease-in-out infinite alternate; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke-linecap='round'%3E%3Cg stroke='rgba%2870%2C120%2C185%2C0.45%29' stroke-width='5'%3E%3Cg transform='rotate%280 20 20%29'%3E%3Cpath d='M20 20V3M20 9l-5-4M20 9l5-4M20 15l-3.5-3M20 15l3.5-3'/%3E%3C/g%3E%3Cg transform='rotate%2860 20 20%29'%3E%3Cpath d='M20 20V3M20 9l-5-4M20 9l5-4M20 15l-3.5-3M20 15l3.5-3'/%3E%3C/g%3E%3Cg transform='rotate%28120 20 20%29'%3E%3Cpath d='M20 20V3M20 9l-5-4M20 9l5-4M20 15l-3.5-3M20 15l3.5-3'/%3E%3C/g%3E%3Cg transform='rotate%28180 20 20%29'%3E%3Cpath d='M20 20V3M20 9l-5-4M20 9l5-4M20 15l-3.5-3M20 15l3.5-3'/%3E%3C/g%3E%3Cg transform='rotate%28240 20 20%29'%3E%3Cpath d='M20 20V3M20 9l-5-4M20 9l5-4M20 15l-3.5-3M20 15l3.5-3'/%3E%3C/g%3E%3Cg transform='rotate%28300 20 20%29'%3E%3Cpath d='M20 20V3M20 9l-5-4M20 9l5-4M20 15l-3.5-3M20 15l3.5-3'/%3E%3C/g%3E%3C/g%3E%3Cg stroke='%23fff' stroke-width='2.4'%3E%3Cg transform='rotate%280 20 20%29'%3E%3Cpath d='M20 20V3M20 9l-5-4M20 9l5-4M20 15l-3.5-3M20 15l3.5-3'/%3E%3C/g%3E%3Cg transform='rotate%2860 20 20%29'%3E%3Cpath d='M20 20V3M20 9l-5-4M20 9l5-4M20 15l-3.5-3M20 15l3.5-3'/%3E%3C/g%3E%3Cg transform='rotate%28120 20 20%29'%3E%3Cpath d='M20 20V3M20 9l-5-4M20 9l5-4M20 15l-3.5-3M20 15l3.5-3'/%3E%3C/g%3E%3Cg transform='rotate%28180 20 20%29'%3E%3Cpath d='M20 20V3M20 9l-5-4M20 9l5-4M20 15l-3.5-3M20 15l3.5-3'/%3E%3C/g%3E%3Cg transform='rotate%28240 20 20%29'%3E%3Cpath d='M20 20V3M20 9l-5-4M20 9l5-4M20 15l-3.5-3M20 15l3.5-3'/%3E%3C/g%3E%3Cg transform='rotate%28300 20 20%29'%3E%3Cpath d='M20 20V3M20 9l-5-4M20 9l5-4M20 15l-3.5-3M20 15l3.5-3'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='3.2' fill='%23fff'/%3E%3C/svg%3E"); }
+#scene .snow.dot > span { border-radius: 50%; background: radial-gradient(circle, #fff 50%, rgba(255,255,255,.85) 70%, rgba(110,160,215,.55) 100%); }
+#scene .snow.far { opacity: .8; }
+#scene .snow.mid { opacity: .92; }
+@keyframes snowfall { to { transform: translateY(calc(100vh + 120px)); } }
+@keyframes sway { from { transform: translateX(-18px) rotate(-30deg); } to { transform: translateX(18px) rotate(30deg); } }
+body.calm #scene .snow { display: none; }
+
 body.world-snow #scene { background: linear-gradient(#a8d8ff, #dff1ff 60%, #f6fbff); }
 body.world-snow #scene .ground { background: #fff; box-shadow: 0 -6px 20px rgba(120,170,220,.35); }
 body.world-night #scene { background: radial-gradient(circle at 85% 12%, #fdf3b0 0 40px, transparent 42px), linear-gradient(#0c1f44, #23477c 70%, #2f5d3a); }

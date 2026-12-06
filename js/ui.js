@@ -61,16 +61,42 @@ export function applyLook() {
     scene.append(h('span', { class: 'deco', style: { left: `${4 + i * 22}%`, fontSize: `${rand(44, 70)}px` } }, e));
   });
   scene.append(h('div', { class: 'ground' }));
-  if (!calm && (world === 'snow' || world === 'space' || world === 'night' || world === 'sea')) {
-    const n = world === 'snow' ? 28 : 18;
+  if (!calm && world === 'snow') snowfall(scene);
+  else if (!calm && (world === 'space' || world === 'night' || world === 'sea')) {
+    const n = 18;
     for (let i = 0; i < n; i++) {
       scene.append(h('span', {
         class: 'flake',
         style: { left: `${rand(0, 100)}%`, animationDuration: `${rand(9, 18)}s`, animationDelay: `-${rand(0, 18)}s`, fontSize: `${rand(10, 22)}px` },
-      }, world === 'snow' ? '❄' : world === 'sea' ? '○' : '✦'));
+      }, world === 'sea' ? '○' : '✦'));
     }
   }
   document.title = theme().title;
+}
+
+/**
+ * Gentle snowfall in three depth layers: far flakes are small, soft and slow; near flakes are
+ * larger. Each flake drifts slowly side to side as it falls. Slow speeds keep it calming.
+ */
+function snowfall(scene) {
+  const layers = [
+    { n: 26, cls: 'far', size: [6, 10], secs: [24, 32], dot: true },
+    { n: 18, cls: 'mid', size: [16, 24], secs: [18, 24] },
+    { n: 9, cls: 'near', size: [28, 38], secs: [13, 18] },
+  ];
+  for (const L of layers) {
+    for (let i = 0; i < L.n; i++) {
+      const dur = rand(L.secs[0], L.secs[1]);
+      const size = rand(L.size[0], L.size[1]);
+      const inner = h('span', {
+        style: { width: `${size}px`, height: `${size}px`, animationDuration: `${rand(40, 70) / 10}s`, animationDelay: `-${rand(0, 60) / 10}s` },
+      });
+      scene.append(h('span', {
+        class: `snow ${L.cls}${L.dot ? ' dot' : ''}`,
+        style: { left: `${rand(-2, 100)}%`, animationDuration: `${dur}s`, animationDelay: `-${rand(0, dur * 10) / 10}s` },
+      }, inner));
+    }
+  }
 }
 
 // ---------- top bar ----------
