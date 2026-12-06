@@ -1,0 +1,248 @@
+<!-- wp:html -->
+<style>
+/* Learn2u Adaptive Learning page (version 2, Sprout's Learning Garden). All rules are scoped under .l2u-wrap to resist theme overrides. No flexbox or grid. */
+.l2u-wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; font-family: Arial, Helvetica, sans-serif; color: #1f2d3d; line-height: 1.6; font-size: 17px; box-sizing: border-box; }
+.l2u-wrap *, .l2u-wrap *:before, .l2u-wrap *:after { box-sizing: border-box; }
+.l2u-wrap p { margin: 0 0 12px 0; }
+.l2u-wrap img { max-width: 100%; height: auto; border: 0; }
+.l2u-wrap a { color: #1f5c99; }
+.l2u-wrap .l2u-clear { clear: both; display: block; height: 0; }
+
+/* Hero */
+.l2u-wrap .l2u-hero { background: #1f3a5f; background: linear-gradient(150deg, #1f3a5f 0%, #2b5a8a 100%); color: #ffffff; padding: 48px 36px; border-radius: 22px; margin: 24px 0 40px 0; }
+.l2u-wrap .l2u-hero-text { float: left; width: 50%; padding: 8px 24px 0 0; }
+.l2u-wrap .l2u-hero-pic { float: right; width: 50%; }
+.l2u-wrap .l2u-kicker { display: inline-block; margin: 0 0 14px 0; font-size: 14px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #1f3a5f; background: #f4c38a; padding: 4px 12px; border-radius: 20px; }
+.l2u-wrap .l2u-hero-title { margin: 0 0 16px 0; font-size: 40px; line-height: 1.15; color: #ffffff; font-family: Arial, Helvetica, sans-serif; }
+.l2u-wrap .l2u-hero-sub { margin: 0; font-size: 19px; color: #e6edf5; }
+.l2u-wrap .l2u-hero .l2u-shot { border: 4px solid rgba(255, 255, 255, 0.85); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3); }
+
+/* Buttons */
+.l2u-wrap .l2u-btn { display: inline-block; text-decoration: none; font-weight: bold; font-size: 17px; line-height: 1.3; padding: 14px 26px; border-radius: 12px; margin: 0 12px 12px 0; border: 2px solid transparent; }
+.l2u-wrap .l2u-btn-main { background: #f4a259; color: #1f2d3d; }
+.l2u-wrap .l2u-btn-main:hover, .l2u-wrap .l2u-btn-main:focus { background: #f19140; color: #1f2d3d; }
+.l2u-wrap .l2u-btn-ghost { background: transparent; color: #ffffff; border-color: #ffffff; }
+.l2u-wrap .l2u-btn-ghost:hover, .l2u-wrap .l2u-btn-ghost:focus { background: #ffffff; color: #1f3a5f; }
+
+/* Sections and headings */
+.l2u-wrap .l2u-section { margin: 0 0 48px 0; }
+.l2u-wrap .l2u-h2 { margin: 0 0 14px 0; font-size: 30px; line-height: 1.2; color: #1f3a5f; font-family: Arial, Helvetica, sans-serif; }
+.l2u-wrap .l2u-h3 { margin: 0 0 8px 0; font-size: 20px; line-height: 1.3; color: #1f3a5f; font-family: Arial, Helvetica, sans-serif; }
+.l2u-wrap .l2u-panel { background: #eef3f8; border-radius: 18px; padding: 30px; }
+.l2u-wrap .l2u-note { margin: 12px 0 0 0; font-size: 15px; color: #5b6b7b; }
+
+/* Status badges */
+.l2u-wrap .l2u-badge { display: inline-block; vertical-align: middle; font-size: 13px; font-weight: bold; letter-spacing: 0.5px; line-height: 1.4; padding: 3px 10px; border-radius: 20px; margin: 0 0 0 8px; position: relative; top: -2px; }
+.l2u-wrap .l2u-badge-now { background: #dff2e8; color: #1f6b47; }
+.l2u-wrap .l2u-badge-soon { background: #fdebd6; color: #9a5512; }
+
+/* Three columns */
+.l2u-wrap .l2u-col { float: left; width: 31.33%; margin: 0 3% 0 0; background: #f7f5f0; border-radius: 16px; padding: 22px; font-size: 16px; }
+.l2u-wrap .l2u-col-last { margin-right: 0; }
+.l2u-wrap .l2u-col p { margin: 0; }
+.l2u-wrap .l2u-step { display: inline-block; width: 38px; height: 38px; line-height: 38px; text-align: center; border-radius: 50%; background: #1f3a5f; color: #ffffff; font-weight: bold; margin: 0 0 10px 0; }
+.l2u-wrap .l2u-col .l2u-step { margin: 0 0 10px 0; }
+
+/* Picture + text rows */
+.l2u-wrap .l2u-row-pic { float: left; width: 50%; }
+.l2u-wrap .l2u-row-text { float: right; width: 46%; }
+.l2u-wrap .l2u-row-flip .l2u-row-pic { float: right; }
+.l2u-wrap .l2u-row-flip .l2u-row-text { float: left; }
+.l2u-wrap .l2u-shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #e2e6ea; box-shadow: 0 10px 28px rgba(31, 58, 95, 0.16); }
+.l2u-wrap .l2u-caption { margin: 10px 0 0 0; font-size: 14px; color: #5b6b7b; }
+
+/* Data tables */
+.l2u-wrap .l2u-table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 8px 0 0 0; border: 1px solid #e2e6ea; }
+.l2u-wrap .l2u-table th { background: #1f3a5f; color: #ffffff; text-align: left; padding: 10px 14px; font-weight: bold; border: 0; }
+.l2u-wrap .l2u-table td { padding: 10px 14px; border: 0; border-top: 1px solid #e2e6ea; vertical-align: top; background: #ffffff; }
+.l2u-wrap .l2u-table tr:nth-child(odd) td { background: #f7f9fb; }
+.l2u-wrap .l2u-table .l2u-cell-key { width: 150px; font-weight: bold; color: #1f3a5f; }
+.l2u-wrap .l2u-hl { background: #fff1c9; border-radius: 6px; padding: 0 4px; font-weight: bold; }
+
+/* Tick lists */
+.l2u-wrap .l2u-list { width: 100%; border-collapse: collapse; font-size: 16px; border: 0; margin: 0; }
+.l2u-wrap .l2u-list td { padding: 10px 12px; border: 0; border-bottom: 1px solid #dfe5ec; vertical-align: top; background: transparent; }
+.l2u-wrap .l2u-list tr:last-child td { border-bottom: 0; }
+.l2u-wrap .l2u-tick { width: 40px; color: #2e7d5b; font-weight: bold; }
+
+/* Garden stages */
+.l2u-wrap .l2u-stage { float: left; width: 18.4%; margin: 0 2% 0 0; background: #ffffff; border-radius: 14px; padding: 14px 8px; text-align: center; font-size: 15px; }
+.l2u-wrap .l2u-stage-last { margin-right: 0; }
+.l2u-wrap .l2u-stage-ico { display: block; font-size: 34px; line-height: 1.2; }
+.l2u-wrap .l2u-stage b { display: block; color: #1f3a5f; }
+
+/* Call to action */
+.l2u-wrap .l2u-cta { background: #1f3a5f; color: #ffffff; border-radius: 22px; padding: 36px 32px; }
+.l2u-wrap .l2u-cta .l2u-h2 { color: #ffffff; }
+.l2u-wrap .l2u-cta p { color: #e6edf5; margin: 0 0 20px 0; }
+
+.l2u-wrap .l2u-footer { margin: 0 0 32px 0; font-size: 14px; color: #5b6b7b; text-align: center; }
+
+/* Mobile */
+@media (max-width: 720px) {
+  .l2u-wrap .l2u-hero { padding: 30px 20px; }
+  .l2u-wrap .l2u-hero-text, .l2u-wrap .l2u-hero-pic, .l2u-wrap .l2u-row-pic, .l2u-wrap .l2u-row-text, .l2u-wrap .l2u-col { float: none; width: 100%; padding-right: 0; margin: 0 0 18px 0; }
+  .l2u-wrap .l2u-col { padding: 22px; }
+  .l2u-wrap .l2u-row-flip .l2u-row-pic, .l2u-wrap .l2u-row-flip .l2u-row-text { float: none; }
+  .l2u-wrap .l2u-hero-title { font-size: 30px; }
+  .l2u-wrap .l2u-h2 { font-size: 26px; }
+  .l2u-wrap .l2u-btn { display: block; margin: 0 0 12px 0; text-align: center; }
+  .l2u-wrap .l2u-badge { margin: 6px 0 0 0; }
+  .l2u-wrap .l2u-table .l2u-cell-key { width: 96px; }
+  .l2u-wrap .l2u-stage { width: 31%; margin: 0 3.5% 12px 0; }
+  .l2u-wrap .l2u-stage-3 { margin-right: 0; }
+}
+</style>
+
+<div class="l2u-wrap">
+
+  <div class="l2u-hero">
+    <div class="l2u-hero-text">
+      <p class="l2u-kicker">Adaptive learning</p>
+      <h1 class="l2u-hero-title">The right help, for each child, at the right moment</h1>
+      <p class="l2u-hero-sub">Learn2u watches how each child gets on and adjusts as they play: more help when they need it, more challenge when they&#8217;re ready, and practice that comes back so learning sticks.</p>
+    </div>
+    <div class="l2u-hero-pic">
+      <img class="l2u-shot" src="https://georgia-zeta.vercel.app/assets/site/help-ladder.webp" alt="A maths question comparing 24 and 21 with base-ten blocks. One choice has faded away, the right symbol glows, and Sprout says 'Let's do it together. Tap the glowing one.'" width="1400" height="887">
+    </div>
+    <span class="l2u-clear"></span>
+  </div>
+
+  <div class="l2u-section">
+    <h2 class="l2u-h2">Why one size doesn&#8217;t fit</h2>
+    <p>In any class, the same activity leaves some children stuck and others bored. Children with SEND often need help in a different form: fewer choices, more pictures, words read aloud, or someone to do it with them. A teacher can&#8217;t sit with every child at once.</p>
+    <p>Learn2u gives each child the kind of support a skilled teaching assistant would, then shows the teacher what happened.</p>
+  </div>
+
+  <div class="l2u-section">
+    <h2 class="l2u-h2">How it works: three layers</h2>
+    <div class="l2u-col">
+      <p class="l2u-step">1</p>
+      <h3 class="l2u-h3">Within every question</h3>
+      <p>If a question is tricky, the help steps up gradually until the child can finish it. No child is ever left stuck or told they&#8217;re wrong.</p>
+    </div>
+    <div class="l2u-col">
+      <p class="l2u-step">2</p>
+      <h3 class="l2u-h3">Within every objective</h3>
+      <p>Each learning objective has its own level. Several right first time moves it up; repeated struggle moves it down.</p>
+    </div>
+    <div class="l2u-col l2u-col-last">
+      <p class="l2u-step">3</p>
+      <h3 class="l2u-h3">Across days and weeks</h3>
+      <p>Learn2u tracks what each child has secured and how they learn best, and suggests what to practise next.</p>
+    </div>
+    <span class="l2u-clear"></span>
+  </div>
+
+  <div class="l2u-section">
+    <h2 class="l2u-h2">1. A help ladder on every question <span class="l2u-badge l2u-badge-now">In this version</span></h2>
+    <p>Here is what happens when a child is asked to compare <em>24</em> and <em>21</em> and is finding it tricky:</p>
+    <table class="l2u-table" role="presentation"><tbody>
+      <tr><th>Try</th><th>What Sprout does</th></tr>
+      <tr><td class="l2u-cell-key">First try</td><td>The child taps the symbol they think is right. A <strong>Help me</strong> button and a <strong>Remember</strong> card are always there.</td></tr>
+      <tr><td class="l2u-cell-key">Not yet</td><td>No buzzer and no cross. The choice gently fades and Sprout says something like &#8220;Ooh, tricky! Have another go.&#8221;</td></tr>
+      <tr><td class="l2u-cell-key">Second miss</td><td>Sprout adds a spoken hint, such as comparing the tens first.</td></tr>
+      <tr><td class="l2u-cell-key">Third miss</td><td>It gets easier: &#8220;I have taken one away to help.&#8221; There are fewer choices on screen.</td></tr>
+      <tr><td class="l2u-cell-key">After that</td><td>&#8220;Let&#8217;s do it together. Tap the glowing one.&#8221; The child taps the answer to finish.</td></tr>
+    </tbody></table>
+    <p class="l2u-note">The child always completes the question themselves, and earns coins whichever step they reach, plus a &#8220;never give up&#8221; bonus. After a really tough question, Sprout offers a brain break. It is never forced.</p>
+  </div>
+
+  <div class="l2u-section">
+    <h2 class="l2u-h2">2. Levels that move with the child <span class="l2u-badge l2u-badge-now">In this version</span></h2>
+    <div class="l2u-row-pic">
+      <img class="l2u-shot" src="https://georgia-zeta.vercel.app/assets/site/noun-phrase.webp" alt="Noun Phrase Painter at Year 2 level: pick two describing words for the tree from sleeps, spiky, quickly, green, sleepy, tiny and dark." width="1400" height="887" loading="lazy">
+      <p class="l2u-caption">At Year 2 level, the word bank includes words that don&#8217;t describe, such as &#8220;sleeps&#8221; and &#8220;quickly&#8221;.</p>
+    </div>
+    <div class="l2u-row-text">
+      <p>Every objective has three levels. Each child starts at the level their teacher chose, and moves separately in every objective. Here are the levels for expanded noun phrases:</p>
+      <table class="l2u-table" role="presentation"><tbody>
+        <tr><th>Level</th><th>What the child does</th></tr>
+        <tr><td class="l2u-cell-key">Year 1 steps</td><td>Picks one describing word: <span class="l2u-hl">the tiny owl</span></td></tr>
+        <tr><td class="l2u-cell-key">Year 2 level</td><td>Picks two, with a comma, and skips words that don&#8217;t describe</td></tr>
+        <tr><td class="l2u-cell-key">Year 3 stretch</td><td>Adds a &#8220;with&#8221; ending: <span class="l2u-hl">the tiny, golden owl with big round eyes</span></td></tr>
+      </tbody></table>
+    </div>
+    <span class="l2u-clear"></span>
+    <p class="l2u-note"><strong>The rule:</strong> three right first time in a row, and that objective steps up a level. Two questions needing three or more tries, and it steps down. In maths, the level changes the numbers, for example tens and ones up to 20, 50 or 99, and the number of choices.</p>
+  </div>
+
+  <div class="l2u-section l2u-panel">
+    <div class="l2u-row-pic">
+      <img class="l2u-shot" src="https://georgia-zeta.vercel.app/assets/site/teacher-report.webp" alt="A teacher's report for a pupil: sessions, questions completed, right first time, help asked for and brain breaks, then 'How they learn best' with bars for pictures, listening and hands-on." width="1400" height="887" loading="lazy">
+      <p class="l2u-caption">A child&#8217;s report, with sample data.</p>
+    </div>
+    <div class="l2u-row-text">
+      <h2 class="l2u-h2">3. How each child learns best <span class="l2u-badge l2u-badge-now">In this version</span></h2>
+      <p>Each question can be shown in three ways: &#128064; <strong>pictures</strong>, &#128066; <strong>listening</strong> or &#9995; <strong>hands-on</strong> building.</p>
+      <p>Learn2u tracks which way each child succeeds with most and leans towards it, while still trying the others now and then. The teacher sees the result in plain words, for example &#8220;So far Star does best with hands-on.&#8221;</p>
+    </div>
+    <span class="l2u-clear"></span>
+  </div>
+
+  <div class="l2u-section">
+    <h2 class="l2u-h2">4. Practice that makes it stick</h2>
+    <p>Teachers often say the same thing: children can do it on the day, then forget it a week later. Learn2u is built around coming back to things.</p>
+    <p><span class="l2u-badge l2u-badge-now" style="margin:0 8px 0 0">In this version</span> Every objective has a growing score based on how independently recent questions were solved. Children see it as plants growing in <strong>My Garden</strong>, and teachers see a stage:</p>
+    <div class="l2u-panel" style="padding:18px; margin:0 0 16px 0">
+      <div class="l2u-stage"><span class="l2u-stage-ico">&#129003;</span><b>Not started</b>Plant a seed</div>
+      <div class="l2u-stage"><span class="l2u-stage-ico">&#127793;</span><b>Emerging</b>Sprouting</div>
+      <div class="l2u-stage l2u-stage-3"><span class="l2u-stage-ico">&#127807;</span><b>Developing</b>Growing</div>
+      <div class="l2u-stage"><span class="l2u-stage-ico">&#127795;</span><b>Secure</b>Nearly there</div>
+      <div class="l2u-stage l2u-stage-last"><span class="l2u-stage-ico">&#129417;</span><b>Confident</b>Fully grown</div>
+      <span class="l2u-clear"></span>
+    </div>
+    <p><strong>Sprout&#8217;s idea</strong> on the home screen suggests what to do next. It picks objectives that are less secure, or haven&#8217;t been practised for a few days, and avoids repeating the same subject twice in a row.</p>
+    <p><span class="l2u-badge l2u-badge-soon" style="margin:0 8px 0 0">Coming next</span> Secure objectives will come back automatically a few days later, to check they&#8217;ve stuck.</p>
+  </div>
+
+  <div class="l2u-section">
+    <h2 class="l2u-h2">Built around each child <span class="l2u-badge l2u-badge-now">In this version</span></h2>
+    <p>Teachers fill in a quick 13-question profile for each child. It records how they learn, not their diagnosis:</p>
+    <table class="l2u-list" role="presentation"><tbody>
+      <tr><td class="l2u-tick">&#10003;</td><td>The level they&#8217;re working at in literacy, maths and science, and their Read Write Inc. phonics set</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>How long they can focus: 3, 4 or 5 questions a round, and how often a brain break is offered</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>Whether direct instructions can lead to refusal. If so, Sprout uses invitational, choice-led language (&#8220;Which one do you fancy? You choose!&#8221;)</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>Calm mode: a calmer screen and quieter sounds</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>Every question read aloud automatically, and bigger buttons</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>What helps them regulate (breathing, movement or quiet time), so those breaks are offered first</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>Their interests, used for the pictures in maths questions</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="l2u-section">
+    <h2 class="l2u-h2">Teachers stay in charge</h2>
+    <p>Learn2u follows clear, simple rules, not a &#8220;black box&#8221;. In the PIN-protected teacher area, teachers see:</p>
+    <table class="l2u-list" role="presentation"><tbody>
+      <tr><td class="l2u-tick">&#10003;</td><td>A class overview, with every child&#8217;s progress in each subject at a glance</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>Progress on each objective in plain words, from Emerging to Confident, with the level the child is working at</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>How much help they needed, how many tries, how they learn best, and suggested next steps</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>Recent activity, including every level change, for example &#8220;Year 2 level &#8594; Year 3 / stretch&#8221;</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>Feelings check-ins, brain breaks taken, and the diary sentences the child built</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>A curriculum map linking every activity to National Curriculum statements</td></tr>
+    </tbody></table>
+    <p class="l2u-note">Teachers can change a child&#8217;s profile at any time, and can export progress as a spreadsheet (CSV) for planning and inspection evidence.</p>
+  </div>
+
+  <div class="l2u-section">
+    <h2 class="l2u-h2">Personal, without personal data</h2>
+    <table class="l2u-list" role="presentation"><tbody>
+      <tr><td class="l2u-tick">&#10003;</td><td>Each child is a nickname or initials and a colour. No names, dates of birth or photos.</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>No diagnoses or medical information are ever stored.</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>Profiles and progress stay on the classroom device, with no accounts. Teachers can export or delete everything.</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>Sprout&#8217;s AI voice only ever receives the sentence being read aloud, never a child&#8217;s nickname or progress. Teachers can switch to the device&#8217;s own voice instead.</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>No adverts, no tracking and no in-app purchases.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="l2u-section l2u-cta">
+    <h2 class="l2u-h2">See it for yourself</h2>
+    <p>Play Sprout&#8217;s Learning Garden in your browser, or talk to us about a pilot. We&#8217;re building Learn2u with SEND teachers, one step at a time, and pilot schools get a direct say in what we build next.</p>
+    <a class="l2u-btn l2u-btn-main" href="https://georgia-zeta.vercel.app/" target="_blank" rel="noopener">Play the game</a>
+    <a class="l2u-btn l2u-btn-ghost" href="mailto:YOUR-EMAIL@learn2u.co.uk">Talk to us about a pilot</a>
+  </div>
+
+  <p class="l2u-footer">&#169; 2026 Learn2u</p>
+
+</div>
+<!-- /wp:html -->

@@ -1,0 +1,287 @@
+<!-- wp:html -->
+<style>
+/* Learn2u homepage (version 2, Sprout's Learning Garden). All rules are scoped under .l2u-wrap to resist theme overrides. No flexbox or grid. */
+.l2u-wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; font-family: Arial, Helvetica, sans-serif; color: #1f2d3d; line-height: 1.6; font-size: 17px; box-sizing: border-box; }
+.l2u-wrap *, .l2u-wrap *:before, .l2u-wrap *:after { box-sizing: border-box; }
+.l2u-wrap p { margin: 0 0 12px 0; }
+.l2u-wrap img { max-width: 100%; height: auto; border: 0; }
+.l2u-wrap a { color: #1f5c99; }
+.l2u-wrap .l2u-clear { clear: both; display: block; height: 0; }
+
+/* Hero */
+.l2u-wrap .l2u-hero { background: #1f3a5f; background: linear-gradient(150deg, #1f3a5f 0%, #2b5a8a 100%); color: #ffffff; padding: 48px 36px; border-radius: 22px; margin: 24px 0 28px 0; }
+.l2u-wrap .l2u-hero-text { float: left; width: 50%; padding: 8px 24px 0 0; }
+.l2u-wrap .l2u-hero-pic { float: right; width: 50%; }
+.l2u-wrap .l2u-kicker { display: inline-block; margin: 0 0 14px 0; font-size: 14px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #1f3a5f; background: #f4c38a; padding: 4px 12px; border-radius: 20px; }
+.l2u-wrap .l2u-hero-title { margin: 0 0 16px 0; font-size: 40px; line-height: 1.15; color: #ffffff; font-family: Arial, Helvetica, sans-serif; }
+.l2u-wrap .l2u-hero-sub { margin: 0 0 26px 0; font-size: 19px; color: #e6edf5; }
+.l2u-wrap .l2u-hero .l2u-shot { border: 4px solid rgba(255, 255, 255, 0.85); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3); }
+
+/* Buttons */
+.l2u-wrap .l2u-btn { display: inline-block; text-decoration: none; font-weight: bold; font-size: 17px; line-height: 1.3; padding: 14px 26px; border-radius: 12px; margin: 0 12px 12px 0; border: 2px solid transparent; }
+.l2u-wrap .l2u-btn-main { background: #f4a259; color: #1f2d3d; }
+.l2u-wrap .l2u-btn-main:hover, .l2u-wrap .l2u-btn-main:focus { background: #f19140; color: #1f2d3d; }
+.l2u-wrap .l2u-btn-ghost { background: transparent; color: #ffffff; border-color: #ffffff; }
+.l2u-wrap .l2u-btn-ghost:hover, .l2u-wrap .l2u-btn-ghost:focus { background: #ffffff; color: #1f3a5f; }
+.l2u-wrap .l2u-btn-navy { background: #1f3a5f; color: #ffffff; }
+.l2u-wrap .l2u-btn-navy:hover, .l2u-wrap .l2u-btn-navy:focus { background: #16304f; color: #ffffff; }
+
+/* Facts strip */
+.l2u-wrap .l2u-facts { margin: 0 0 44px 0; }
+.l2u-wrap .l2u-fact { float: left; width: 23.5%; margin: 0 2% 0 0; background: #f7f5f0; border-radius: 16px; padding: 18px 14px; text-align: center; }
+.l2u-wrap .l2u-fact-last { margin-right: 0; }
+.l2u-wrap .l2u-fact-big { display: block; font-size: 30px; font-weight: bold; line-height: 1.1; color: #1f3a5f; }
+.l2u-wrap .l2u-fact-small { display: block; font-size: 15px; color: #4a5a6a; margin-top: 4px; }
+
+/* Sections and headings */
+.l2u-wrap .l2u-section { margin: 0 0 48px 0; }
+.l2u-wrap .l2u-h2 { margin: 0 0 14px 0; font-size: 30px; line-height: 1.2; color: #1f3a5f; font-family: Arial, Helvetica, sans-serif; }
+.l2u-wrap .l2u-h3 { margin: 0 0 8px 0; font-size: 20px; line-height: 1.3; color: #1f3a5f; font-family: Arial, Helvetica, sans-serif; }
+.l2u-wrap .l2u-lead { font-size: 19px; color: #3a4a5a; }
+.l2u-wrap .l2u-panel { background: #eef3f8; border-radius: 18px; padding: 30px; }
+.l2u-wrap .l2u-note { margin: 10px 0 0 0; font-size: 14px; color: #5b6b7b; }
+
+/* Meet Sprout */
+.l2u-wrap .l2u-sprout { background: #eef7e4; border-radius: 22px; padding: 28px 30px; }
+.l2u-wrap .l2u-sprout-pic { float: left; width: 170px; margin: 0 28px 0 0; }
+.l2u-wrap .l2u-sprout-text { overflow: hidden; }
+.l2u-wrap .l2u-quote { display: inline-block; background: #ffffff; border-radius: 16px; padding: 10px 16px; margin: 4px 0 0 0; font-size: 17px; color: #2f4f1f; box-shadow: 0 3px 0 rgba(79, 138, 34, 0.25); }
+
+/* Subject cards (two per row) */
+.l2u-wrap .l2u-card2 { float: left; width: 49%; margin: 0 2% 18px 0; background: #ffffff; border: 2px solid #e8ecf0; border-top-width: 6px; border-radius: 16px; padding: 20px 22px; font-size: 16px; min-height: 196px; }
+.l2u-wrap .l2u-card2-last { margin-right: 0; }
+.l2u-wrap .l2u-card2 .l2u-h3 { font-size: 21px; }
+.l2u-wrap .l2u-card2 p { margin: 0 0 6px 0; }
+.l2u-wrap .l2u-tag { display: inline-block; font-size: 13px; font-weight: bold; padding: 2px 10px; border-radius: 20px; background: #eef3f8; color: #1f3a5f; margin: 0 0 8px 0; }
+.l2u-wrap .l2u-c-lit { border-top-color: #ff7a59; }
+.l2u-wrap .l2u-c-pho { border-top-color: #8338ec; }
+.l2u-wrap .l2u-c-mat { border-top-color: #3a86ff; }
+.l2u-wrap .l2u-c-sci { border-top-color: #2a9d8f; }
+
+/* Picture + text rows */
+.l2u-wrap .l2u-row { margin: 0 0 34px 0; }
+.l2u-wrap .l2u-row-pic { float: left; width: 54%; }
+.l2u-wrap .l2u-row-text { float: right; width: 42%; padding-top: 6px; }
+.l2u-wrap .l2u-row-flip .l2u-row-pic { float: right; }
+.l2u-wrap .l2u-row-flip .l2u-row-text { float: left; }
+.l2u-wrap .l2u-step { display: inline-block; width: 38px; height: 38px; line-height: 38px; text-align: center; border-radius: 50%; background: #1f3a5f; color: #ffffff; font-weight: bold; margin: 0 0 10px 0; }
+.l2u-wrap .l2u-shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #e2e6ea; box-shadow: 0 10px 28px rgba(31, 58, 95, 0.16); }
+
+/* Tick lists */
+.l2u-wrap .l2u-list { width: 100%; border-collapse: collapse; font-size: 16px; border: 0; margin: 0; }
+.l2u-wrap .l2u-list td { padding: 10px 12px; border: 0; border-bottom: 1px solid #dfe5ec; vertical-align: top; background: transparent; }
+.l2u-wrap .l2u-list tr:last-child td { border-bottom: 0; }
+.l2u-wrap .l2u-tick { width: 40px; color: #2e7d5b; font-weight: bold; }
+
+/* Demo iframe */
+.l2u-wrap .l2u-frame { border: 3px solid #1f3a5f; border-radius: 18px; overflow: hidden; background: #cfe6fb; }
+.l2u-wrap .l2u-frame-bar { background: #1f3a5f; color: #ffffff; font-size: 14px; padding: 8px 14px; }
+.l2u-wrap .l2u-frame-bar a { color: #f4c38a; font-weight: bold; text-decoration: none; float: right; }
+.l2u-wrap .l2u-frame iframe { display: block; width: 100%; height: 720px; border: 0; margin: 0; }
+
+/* Call to action */
+.l2u-wrap .l2u-cta { background: #1f3a5f; color: #ffffff; border-radius: 22px; padding: 36px 32px; }
+.l2u-wrap .l2u-cta .l2u-h2 { color: #ffffff; }
+.l2u-wrap .l2u-cta p { color: #e6edf5; margin: 0 0 20px 0; }
+
+.l2u-wrap .l2u-footer { margin: 0 0 32px 0; font-size: 14px; color: #5b6b7b; text-align: center; }
+
+/* Tablet */
+@media (max-width: 900px) {
+  .l2u-wrap .l2u-hero-title { font-size: 34px; }
+  .l2u-wrap .l2u-fact { width: 48.5%; margin: 0 3% 12px 0; min-height: 112px; }
+  .l2u-wrap .l2u-fact-2, .l2u-wrap .l2u-fact-last { margin-right: 0; }
+  .l2u-wrap .l2u-fact-3 { clear: left; }
+}
+/* Mobile */
+@media (max-width: 720px) {
+  .l2u-wrap .l2u-hero { padding: 30px 20px; }
+  .l2u-wrap .l2u-hero-text, .l2u-wrap .l2u-hero-pic, .l2u-wrap .l2u-row-pic, .l2u-wrap .l2u-row-text, .l2u-wrap .l2u-card2 { float: none; width: 100%; padding: 0; margin: 0 0 18px 0; min-height: 0; }
+  .l2u-wrap .l2u-card2 { padding: 20px; }
+  .l2u-wrap .l2u-row-flip .l2u-row-pic, .l2u-wrap .l2u-row-flip .l2u-row-text { float: none; }
+  .l2u-wrap .l2u-hero-title { font-size: 30px; }
+  .l2u-wrap .l2u-h2 { font-size: 26px; }
+  .l2u-wrap .l2u-btn { display: block; margin: 0 0 12px 0; text-align: center; }
+  .l2u-wrap .l2u-sprout-pic { float: none; width: 140px; margin: 0 auto 12px auto; }
+  .l2u-wrap .l2u-frame iframe { height: 620px; }
+  .l2u-wrap .l2u-frame-bar a { float: none; display: block; margin-top: 4px; }
+}
+</style>
+
+<div class="l2u-wrap">
+
+  <div class="l2u-hero">
+    <div class="l2u-hero-text">
+      <p class="l2u-kicker">New: Sprout&#8217;s Learning Garden</p>
+      <h1 class="l2u-hero-title">Short, calm learning games for children with SEND</h1>
+      <p class="l2u-hero-sub">Bite-sized literacy, phonics, maths and science, built with a SEND class teacher. Every child keeps going until they get there, so nobody ever &#8220;loses&#8221;.</p>
+      <a class="l2u-btn l2u-btn-main" href="https://georgia-zeta.vercel.app/" target="_blank" rel="noopener">Play the game</a>
+      <a class="l2u-btn l2u-btn-ghost" href="#l2u-demo">Try it on this page</a>
+    </div>
+    <div class="l2u-hero-pic">
+      <img class="l2u-shot" src="https://georgia-zeta.vercel.app/assets/site/hub.webp" alt="The game's home screen: Sprout, a friendly green sprout in a Santa hat, suggests an activity, with tiles for Story Garden, Sound Workshop, Number Workshop, Science Greenhouse, Brain Break, Sprout's Shop and My Garden." width="1400" height="887">
+    </div>
+    <span class="l2u-clear"></span>
+  </div>
+
+  <div class="l2u-facts">
+    <div class="l2u-fact"><span class="l2u-fact-big">20</span><span class="l2u-fact-small">short activities in 4 subjects</span></div>
+    <div class="l2u-fact l2u-fact-2"><span class="l2u-fact-big">3&#8211;5</span><span class="l2u-fact-small">questions a round, set by focus</span></div>
+    <div class="l2u-fact l2u-fact-3"><span class="l2u-fact-big">0</span><span class="l2u-fact-small">&#8220;wrong&#8221; buzzers, lives or timers</span></div>
+    <div class="l2u-fact l2u-fact-last"><span class="l2u-fact-big">0</span><span class="l2u-fact-small">logins, adverts or pupil names</span></div>
+    <span class="l2u-clear"></span>
+  </div>
+
+  <div class="l2u-section">
+    <h2 class="l2u-h2">Why we&#8217;re building it</h2>
+    <p>Most learning apps are built for mainstream classrooms. Children working below their year group, and children with ADHD, autism or pathological demand avoidance (PDA), are often switched off by long tasks, heavy writing, timers and &#8220;game over&#8221; screens.</p>
+    <p>Learn2u is designed the other way round: short, calm and visual activities that a child can keep trying until they get there, so every child succeeds at their own pace.</p>
+  </div>
+
+  <div class="l2u-section l2u-sprout">
+    <div class="l2u-sprout-pic"><img src="https://georgia-zeta.vercel.app/assets/site/sprout.svg" alt="Sprout, a smiling green Brussels sprout wearing a Santa hat, with arms raised" width="200" height="232"></div>
+    <div class="l2u-sprout-text">
+      <h2 class="l2u-h2">Meet Sprout</h2>
+      <p>Sprout is a friendly Brussels sprout who looks after a magical garden. Sprout reads every question aloud in clear, standard English, gives hints, does silly dances when a child succeeds, and never says &#8220;wrong&#8221;.</p>
+      <p>Children earn coins for trying, then spend them on hats, colours and new worlds for Sprout. Coins are never bought with real money.</p>
+      <p class="l2u-quote">&#8220;Ooh, tricky! Have another go.&#8221;</p>
+    </div>
+    <span class="l2u-clear"></span>
+  </div>
+
+  <div class="l2u-section">
+    <h2 class="l2u-h2">What&#8217;s inside</h2>
+    <p class="l2u-lead">Four areas of the garden, each made of short activities with one clear learning objective.</p>
+    <div class="l2u-card2 l2u-c-lit">
+      <span class="l2u-tag">6 activities</span>
+      <h3 class="l2u-h3">&#128214; Story Garden: words and sentences</h3>
+      <p>Sentence Builder, End It! (. ? !), Noun Phrase Painter, Simile Snow Globe, Joining Bridge and Diary Builder.</p>
+      <p>Built from colour-coded word banks, with no typing. Inspired by the Year 2 diary unit on <em>The Night Gardener</em>.</p>
+    </div>
+    <div class="l2u-card2 l2u-card2-last l2u-c-pho">
+      <span class="l2u-tag">3 activities</span>
+      <h3 class="l2u-h3">&#128292; Sound Workshop: phonics</h3>
+      <p>Sound Spotter, Word Builder and Real or Nonsense?</p>
+      <p>Sounds are organised by Read Write Inc. Sets 1, 2 and 3, with real and nonsense words.</p>
+    </div>
+    <div class="l2u-card2 l2u-c-mat">
+      <span class="l2u-tag">7 activities</span>
+      <h3 class="l2u-h3">&#128290; Number Workshop: maths</h3>
+      <p>Tens and ones, number bonds, greater or less, number line hops, equal groups, money and shapes.</p>
+      <p>Visual and hands-on, with base-ten blocks, ten frames, number lines and real UK coins. Follows the order of the White Rose Year 2 blocks.</p>
+    </div>
+    <div class="l2u-card2 l2u-card2-last l2u-c-sci">
+      <span class="l2u-tag">4 activities</span>
+      <h3 class="l2u-h3">&#128300; Science Greenhouse: science</h3>
+      <p>Grow a Plant, Living or Not?, Material Detectives, and Animal Families &amp; Homes.</p>
+      <p>Covers the Year 2 science topics: plants, living things and habitats, materials, and animals including humans.</p>
+    </div>
+    <span class="l2u-clear"></span>
+  </div>
+
+  <div class="l2u-section">
+    <h2 class="l2u-h2">How a session works</h2>
+
+    <div class="l2u-row">
+      <div class="l2u-row-pic"><img class="l2u-shot" src="https://georgia-zeta.vercel.app/assets/site/objective.webp" alt="An activity's start screen: 'We are learning to use a simile to compare one thing to another using like or as', with a Remember card explaining what a simile is." width="1400" height="887" loading="lazy"></div>
+      <div class="l2u-row-text">
+        <p class="l2u-step">1</p>
+        <h3 class="l2u-h3">A clear objective, and a reminder</h3>
+        <p>Every activity opens with <strong>&#8220;We are learning to&#8230;&#8221;</strong> and a <strong>Remember</strong> card that re-teaches the skill with an example. That helps children who have met similes or conjunctions before but don&#8217;t remember what they are.</p>
+        <p>Children can always choose to pick something else.</p>
+      </div>
+      <span class="l2u-clear"></span>
+    </div>
+
+    <div class="l2u-row l2u-row-flip">
+      <div class="l2u-row-pic"><img class="l2u-shot" src="https://georgia-zeta.vercel.app/assets/site/noun-phrase.webp" alt="Noun Phrase Painter: the child picks two describing words from a word bank to build 'the ___, ___ tree' under a picture of a tree, with an optional Move it prompt." width="1400" height="887" loading="lazy"></div>
+      <div class="l2u-row-text">
+        <p class="l2u-step">2</p>
+        <h3 class="l2u-h3">Short, hands-on questions</h3>
+        <p>Three to five questions a round. Children tap, build and sort, and the picture changes as they add describing words.</p>
+        <p>If they need it, help steps up gently: a hint, then fewer choices, then &#8220;let&#8217;s do it together&#8221;. Every child finishes every question.</p>
+      </div>
+      <span class="l2u-clear"></span>
+    </div>
+
+    <div class="l2u-row">
+      <div class="l2u-row-pic"><img class="l2u-shot" src="https://georgia-zeta.vercel.app/assets/site/celebrate.webp" alt="The celebration screen: 'You finished! What a superstar!', the learning objective, coins earned and buttons for a brain break, play again or back to the garden." width="1400" height="887" loading="lazy"></div>
+      <div class="l2u-row-text">
+        <p class="l2u-step">3</p>
+        <h3 class="l2u-h3">Celebrate, then choose</h3>
+        <p>Sprout dances, the objective is repeated (&#8220;We learned to&#8230;&#8221;), and the child earns coins, with a bonus for not giving up.</p>
+        <p>A brain break is offered and never forced. Their plants in <strong>My Garden</strong> grow as they practise.</p>
+      </div>
+      <span class="l2u-clear"></span>
+    </div>
+  </div>
+
+  <div class="l2u-section l2u-panel">
+    <div class="l2u-row l2u-row-flip" style="margin-bottom:0">
+      <div class="l2u-row-pic"><img class="l2u-shot" src="https://georgia-zeta.vercel.app/assets/site/breathing.webp" alt="Balloon breathing: a pink balloon slowly grows with the words 'Breathe in slowly... fill up the balloon. Breath 1 of 4'." width="1400" height="887" loading="lazy"></div>
+      <div class="l2u-row-text">
+        <h2 class="l2u-h2">Regulation built in</h2>
+        <table class="l2u-list" role="presentation"><tbody>
+          <tr><td class="l2u-tick">&#10003;</td><td>A feelings check-in at the start of each session</td></tr>
+          <tr><td class="l2u-tick">&#10003;</td><td>Balloon, hot chocolate and star breathing</td></tr>
+          <tr><td class="l2u-tick">&#10003;</td><td>Silly moves, Move &amp; learn, and a calm corner</td></tr>
+          <tr><td class="l2u-tick">&#10003;</td><td>A Break button on every screen</td></tr>
+          <tr><td class="l2u-tick">&#10003;</td><td>Calm mode: no falling snow and quieter sounds</td></tr>
+        </tbody></table>
+      </div>
+      <span class="l2u-clear"></span>
+    </div>
+  </div>
+
+  <div class="l2u-section">
+    <div class="l2u-row">
+      <div class="l2u-row-pic"><img class="l2u-shot" src="https://georgia-zeta.vercel.app/assets/site/teacher-class.webp" alt="The teacher's class overview: a table of pupils by nickname with progress in each subject shown as Emerging or Developing, time spent and last seen." width="1400" height="887" loading="lazy"></div>
+      <div class="l2u-row-text">
+        <h2 class="l2u-h2">Adapts to every child</h2>
+        <p>A 13-question teacher profile sets each child&#8217;s starting level, round length, read-aloud, calm mode and interests. Then the game adjusts as they play: more help when it&#8217;s needed, more challenge when they&#8217;re ready.</p>
+        <p>Teachers see progress on every objective, how each child learns best, and suggested next steps.</p>
+        <a class="l2u-btn l2u-btn-navy" href="/learn2u-adaptive/">How the adaptive learning works</a>
+      </div>
+      <span class="l2u-clear"></span>
+    </div>
+  </div>
+
+  <div class="l2u-section l2u-panel">
+    <h2 class="l2u-h2">Linked to the National Curriculum</h2>
+    <p>Every activity is tagged to a National Curriculum for England objective. A <strong>curriculum map</strong> in the teacher area shows which statements each activity covers, ready for planning and inspection evidence.</p>
+    <p>The content follows the Year 2 programmes of study and is aimed at Key Stage 2 pupils working at Year 2 level. It is designed to sit alongside the schemes schools already use, such as Literacy Counts, Read Write Inc. Phonics and White Rose Maths. All sentences and pictures are our own.</p>
+  </div>
+
+  <div class="l2u-section">
+    <h2 class="l2u-h2">Safe by design</h2>
+    <table class="l2u-list" role="presentation"><tbody>
+      <tr><td class="l2u-tick">&#10003;</td><td>No pupil names, dates of birth or photos. Teachers use a nickname or initials for each child.</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>No diagnoses or medical information. Teachers record learning preferences instead.</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>No accounts, adverts, tracking or in-app purchases.</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>Profiles and progress stay on the classroom device. Teachers can export or delete them at any time, and the teacher area is protected by a PIN.</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>Sprout&#8217;s natural voice is AI-generated. Only the sentence being read aloud is sent to the voice service, never a child&#8217;s nickname or progress. Teachers can switch to the device&#8217;s built-in voice to keep everything on the device.</td></tr>
+      <tr><td class="l2u-tick">&#10003;</td><td>Runs in the browser on Chromebooks, iPads, laptops and interactive whiteboards, with nothing to install.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="l2u-section" id="l2u-demo">
+    <h2 class="l2u-h2">Try it now</h2>
+    <p>This is the full game. Tap <strong>Just have a look (guest)</strong> to play as a child, or open the <strong>Teacher area</strong> to set up a pretend pupil. Anything you do stays in your own browser.</p>
+    <div class="l2u-frame">
+      <div class="l2u-frame-bar">Sprout&#8217;s Learning Garden <a href="https://georgia-zeta.vercel.app/" target="_blank" rel="noopener">Open full screen &#8599;</a></div>
+      <iframe src="https://georgia-zeta.vercel.app/" title="Sprout's Learning Garden, a learning game by Learn2u" allow="autoplay; fullscreen" loading="lazy"></iframe>
+    </div>
+    <p class="l2u-note">Best full screen on a tablet, Chromebook or whiteboard. Turn your sound on to hear Sprout. The game is Christmas-themed for December; teachers can switch to the everyday theme in Settings.</p>
+  </div>
+
+  <div class="l2u-section l2u-cta" id="l2u-contact">
+    <h2 class="l2u-h2">Help shape Learn2u</h2>
+    <p>We&#8217;re working with a small number of schools to pilot Learn2u in SEND and catch-up groups. Pilot schools get early access and a direct say in what we build next.</p>
+    <a class="l2u-btn l2u-btn-main" href="mailto:YOUR-EMAIL@learn2u.co.uk">Get in touch</a>
+    <a class="l2u-btn l2u-btn-ghost" href="https://georgia-zeta.vercel.app/" target="_blank" rel="noopener">Play the game</a>
+  </div>
+
+  <p class="l2u-footer">&#169; 2026 Learn2u</p>
+
+</div>
+<!-- /wp:html -->

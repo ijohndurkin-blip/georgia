@@ -85,4 +85,6 @@ js/character.js       Sprout (SVG), outfits, dances, shop catalogue
 js/store.js           local-only storage
 js/speech.js          read-aloud: AI voice with device-voice fallback
 api/tts.js            Vercel function: OpenAI text-to-speech (key stays on the server)
+assets/site/          screenshots and Sprout picture used on learn2u.co.uk
+website/              paste-ready WordPress content for learn2u.co.uk (not deployed)
 ```
