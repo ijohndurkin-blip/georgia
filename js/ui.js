@@ -24,6 +24,16 @@ export function bubble(text, cls = '') {
   return h('div', { class: 'bubble ' + cls, 'aria-live': 'polite' }, text);
 }
 
+/** A small 🔊 button that reads `text` aloud when tapped (always, even if auto read-aloud is off). */
+export function sayBtn(text, label = 'Hear it') {
+  return h('button', { class: 'say-mini', 'aria-label': label, title: label, onclick: (e) => { e.stopPropagation(); say(typeof text === 'function' ? text() : text, true); } }, '🔊');
+}
+
+/** A zone's picture for children. "123" is drawn as chunky numbers rather than an emoji. */
+export function zoneIcon(z, cls = '') {
+  return z.kidIcon === '123' ? h('span', { class: 'kid-num ' + cls, 'aria-hidden': 'true' }, '123') : h('span', { class: cls, 'aria-hidden': 'true' }, z.kidIcon || z.icon);
+}
+
 export function setBubble(el, text) {
   if (!el) return;
   el.textContent = text;
