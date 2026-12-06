@@ -117,5 +117,12 @@ export function coinBurst(n) {
   setTimeout(() => b.remove(), 1600);
 }
 
+// ---------- Learn2u logo (links to the Learn2u website in a new tab) ----------
+export const LEARN2U_URL = 'https://www.learn2u.co.uk/';
+export function logoLink(cls = '') {
+  return h('a', { class: 'logo-link ' + cls, href: LEARN2U_URL, target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Learn2u website (opens in a new tab)' },
+    h('img', { src: 'assets/learn2u-logo.webp', alt: 'Learn2u', width: '560', height: '405' }));
+}
+
 export function themeTitle() { return theme().title; }
 export function isChristmas() { return settings().theme === 'christmas'; }

@@ -4,7 +4,7 @@ import { h, fmtDate, fmtMins, esc } from '../util.js';
 import { routes, go, session } from '../nav.js';
 import { children, getChild, createChild, updateProfile, deleteChild, settings, setSetting, exportData, wipeAll, save, DEFAULT_PROFILE } from '../store.js';
 import { sproutSVG } from '../character.js';
-import { applyLook, overlay, closeOverlay } from '../ui.js';
+import { applyLook, overlay, closeOverlay, logoLink } from '../ui.js';
 import { ACTIVITIES, ZONES } from '../activities.js';
 import { rec, stage, STAGE_NAME, TIER_LABEL, MODE_LABEL, MODE_ICON, bestMode, stageIcon } from '../adaptive.js';
 import { THEME_LIST, INTERESTS } from '../theme.js';
@@ -44,6 +44,7 @@ function pinGate(app, onOk) {
   draw();
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'];
   app.append(h('div', { class: 'card center pin-card' },
+    logoLink('mid'),
     h('h1', {}, '🔒 Teacher area'), msg, dots,
     h('div', { class: 'keypad' }, ...keys.map((k) => (k ? h('button', { class: 'key', onclick: () => press(k) }, k) : h('span')))),
     h('div', { class: 'row-center wrap' },
@@ -72,7 +73,7 @@ function shell(app, tab, render) {
     { id: 'settings', name: '⚙️ Settings & privacy' },
   ];
   app.append(h('header', { class: 'teacher-bar' },
-    h('div', { class: 'tb-brand' }, '🌱 Teacher area'),
+    h('div', { class: 'tb-brand' }, logoLink('small'), 'Teacher area'),
     h('nav', { class: 'tabs' }, ...TABS.map((t) => h('button', { class: 'tab' + (t.id === tab ? ' on' : ''), onclick: () => go('teacher', { tab: t.id }) }, t.name))),
     h('button', { class: 'btn btn-soft small', onclick: () => { session.teacher = false; go('pick'); } }, '🔒 Lock & exit')));
   const body = h('div', { class: 'teacher-body' });

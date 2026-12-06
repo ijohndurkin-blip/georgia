@@ -4,7 +4,7 @@ import { h, pick, fmtDate } from '../util.js';
 import { routes, go, session } from '../nav.js';
 import { children, createChild, save, settings } from '../store.js';
 import { sproutSVG } from '../character.js';
-import { applyLook, topbar, sproutEl, bubble, say, currentChild, overlay, closeOverlay } from '../ui.js';
+import { applyLook, topbar, sproutEl, bubble, say, currentChild, overlay, closeOverlay, logoLink } from '../ui.js';
 import { ACTIVITIES, ZONES, zone, byId } from '../activities.js';
 import { suggest, stageIcon, stage, rec } from '../adaptive.js';
 import { runActivity } from '../engine.js';
@@ -20,7 +20,7 @@ routes.pick = (app) => {
   const head = h('div', { class: 'pick-head' },
     sproutEl(null, 'big wave'),
     h('div', {}, h('h1', { class: 'title' }, theme().title), h('p', { class: 'lead' }, list.length ? 'Who is playing today? Tap your Sprout!' : 'Hello! I am Sprout. Let\'s get started.')));
-  app.append(head);
+  app.append(logoLink('big'), head);
   if (list.length) {
     app.append(h('div', { class: 'pick-grid' }, ...list.map((c) =>
       h('button', { class: 'pick-tile', style: { '--tile': c.colour }, onclick: () => startChild(c.id) },
