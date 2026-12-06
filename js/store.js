@@ -11,6 +11,13 @@ let state;
 try { state = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch { state = fresh(); }
 state.settings = { ...fresh().settings, ...(state.settings || {}) };
 state.children = state.children || {};
+// Extras used to be one at a time; now several can be worn together.
+for (const c of Object.values(state.children)) {
+  if (c.wearing && !Array.isArray(c.wearing.extras)) {
+    c.wearing.extras = c.wearing.extra && c.wearing.extra !== 'extra-none' ? [c.wearing.extra] : [];
+    delete c.wearing.extra;
+  }
+}
 
 export function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn('Could not save', e); }
@@ -42,7 +49,7 @@ export function createChild(nickname, colour, profile = {}) {
     profile: { ...base, ...profile, levels: { ...base.levels, ...(profile.levels || {}) } },
     coins: 10,
     owned: ['hat-none', 'extra-none', 'col-green', 'world-snow', 'world-night', 'hat-santa'],
-    wearing: { hat: state.settings.theme === 'christmas' ? 'hat-santa' : 'hat-none', extra: 'extra-none', colour: 'col-green' },
+    wearing: { hat: state.settings.theme === 'christmas' ? 'hat-santa' : 'hat-none', extras: [], colour: 'col-green' },
     world: null,
     mastery: {}, modes: {}, log: [], diary: [], feelings: [],
     breaks: 0, sessions: 0, msLearning: 0, lastSeen: null, sinceBreak: 0, lastBreakReward: 0,

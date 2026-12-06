@@ -121,10 +121,25 @@ body.teacher-mode #scene > * { display: none; }
 @keyframes breathe { 50% { transform: scale(1.025, .975); } }
 @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 
+/* faces: an open happy mouth while dancing, smiley ^ ^ eyes when cheering */
+.sprout .sp-mouth-open, .sprout .sp-eyes-happy { display: none; }
+.dancing .sp-mouth, .dance-cheer .sp-mouth, .idle-stretch .sp-mouth { display: none; }
+.dancing .sp-mouth-open, .dance-cheer .sp-mouth-open, .idle-stretch .sp-mouth-open { display: inline; }
+.dance-cheer .sp-eyes, .react-arms .sp-eyes { display: none; }
+.dance-cheer .sp-eyes-happy { display: inline; }
+.sprout .sp-pupils { transition: transform .15s ease-out; }
+.sprout .sp-foot-l { transform-origin: 76px 204px; }
+.sprout .sp-foot-r { transform-origin: 124px 204px; }
+.sprout-wrap { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* every dance: arms wave and feet step, then each dance adds its own body move */
 .dancing .sp-arm-l { animation: waveL .25s ease-in-out infinite alternate; }
 .dancing .sp-arm-r { animation: waveR .25s ease-in-out infinite alternate; }
+.dancing .sp-foot-l { animation: stepUp .3s ease-in-out infinite alternate; }
+.dancing .sp-foot-r { animation: stepUp .3s ease-in-out -.3s infinite alternate; }
 @keyframes waveL { to { transform: rotate(35deg); } }
 @keyframes waveR { to { transform: rotate(-35deg); } }
+@keyframes stepUp { from { transform: translateY(0); } to { transform: translateY(-12px) rotate(-8deg); } }
 .dance-wiggle .sp-all { animation: wiggle .4s ease-in-out 6; }
 @keyframes wiggle { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
 .dance-jump .sp-all { animation: jump .5s ease-in-out 4; }
@@ -137,10 +152,75 @@ body.teacher-mode #scene > * { display: none; }
 @keyframes stretch { 50% { transform: scale(.92, 1.2); } }
 .dance-march .sp-all { animation: march .35s ease-in-out 7; }
 @keyframes march { 25% { transform: translateY(-10px) rotate(-4deg); } 75% { transform: translateY(-10px) rotate(4deg); } }
+/* Robot: stiff, jerky moves */
+.dance-robot .sp-all { animation: robot 1.2s steps(1) 2; }
+@keyframes robot { 0% { transform: rotate(0); } 25% { transform: rotate(-8deg) translateY(-6px); } 50% { transform: rotate(0); } 75% { transform: rotate(8deg) translateY(-6px); } }
+.dance-robot .sp-arm-l { animation: robotL .6s steps(1) infinite; }
+.dance-robot .sp-arm-r { animation: robotR .6s steps(1) infinite; }
+@keyframes robotL { 0% { transform: rotate(0); } 50% { transform: rotate(-70deg); } }
+@keyframes robotR { 0% { transform: rotate(70deg); } 50% { transform: rotate(0); } }
+/* Wobbly noodle: bendy body, floppy arms */
+.dance-noodle .sp-all { animation: noodle .6s ease-in-out 4; }
+@keyframes noodle { 25% { transform: skewX(-16deg) scale(1.04, .96); } 75% { transform: skewX(16deg) scale(.96, 1.06); } }
+.dance-noodle .sp-arm-l, .dance-noodle .sp-arm-r { animation-duration: .15s; }
+/* Disco: one arm points up, then down, with a hip sway */
+.dance-disco .sp-all { animation: disco .6s ease-in-out 4; }
+@keyframes disco { 0%, 100% { transform: translateX(-8px) rotate(-4deg); } 50% { transform: translateX(8px) rotate(4deg); } }
+.dance-disco .sp-arm-r { animation: discoArm .6s ease-in-out infinite; }
+.dance-disco .sp-arm-l { animation: none; transform: rotate(-70deg); }
+@keyframes discoArm { 0%, 100% { transform: rotate(-25deg); } 50% { transform: rotate(95deg); } }
+/* Chicken flap: elbows flap, head bobs */
+.dance-chicken .sp-all { animation: chick .3s ease-in-out 8; }
+@keyframes chick { 50% { transform: translateY(-5px) translateX(6px); } }
+.dance-chicken .sp-arm-l { animation: flapL .15s ease-in-out infinite alternate; }
+.dance-chicken .sp-arm-r { animation: flapR .15s ease-in-out infinite alternate; }
+@keyframes flapL { from { transform: rotate(-60deg); } to { transform: rotate(-100deg); } }
+@keyframes flapR { from { transform: rotate(60deg); } to { transform: rotate(100deg); } }
+/* Helicopter arms: arms spin round and Sprout lifts off */
+.dance-helicopter .sp-all { animation: lift 1.2s ease-in-out 2; }
+@keyframes lift { 50% { transform: translateY(-36px); } }
+.dance-helicopter .sp-arm-l { animation: spin .35s linear infinite reverse; }
+.dance-helicopter .sp-arm-r { animation: spin .35s linear infinite; }
+/* Moon slide: glide backwards while stepping */
+.dance-moonwalk .sp-all { animation: moon 1.2s linear 2; }
+@keyframes moon { 0% { transform: translateX(28px); } 50% { transform: translateX(-28px); } 50.01% { transform: translateX(-28px) scaleX(-1); } 100% { transform: translateX(28px) scaleX(-1); } }
+/* Pogo bounce: big squashy bounces */
+.dance-pogo .sp-all { animation: pogo .4s cubic-bezier(.3, 0, .6, 1) 6; }
+@keyframes pogo { 0%, 100% { transform: translateY(0) scale(1.12, .86); } 50% { transform: translateY(-60px) scale(.92, 1.1); } }
+/* Super flip: jump, somersault, land */
+.dance-flip .sp-all { animation: flip 1.2s ease-in-out 2; transform-origin: 100px 140px; }
+@keyframes flip { 0% { transform: translateY(0) scale(1.1, .9); } 25% { transform: translateY(-60px) rotate(0); } 70% { transform: translateY(-60px) rotate(-360deg); } 85% { transform: translateY(0) rotate(-360deg) scale(1.1, .9); } 100% { transform: rotate(-360deg); } }
+
+/* quick reactions to a right answer */
 .dance-cheer .sp-all { animation: jump .5s ease-in-out 2; }
 .dance-cheer .sp-arm-l { animation: waveL .2s ease-in-out 4 alternate; }
 .dance-cheer .sp-arm-r { animation: waveR .2s ease-in-out 4 alternate; }
+.react-arms .sp-arm-l { animation: none; transform: rotate(10deg); }
+.react-arms .sp-arm-r { animation: none; transform: rotate(-10deg); }
+.react-arms .sp-all { animation: jump .45s ease-in-out 2; }
+.react-twirl .sp-all { animation: spin .8s ease-in-out 1; transform-origin: 100px 140px; }
+.react-boing .sp-all { animation: pogo .4s ease-in-out 2; }
+
+/* little fidgets now and then, so Sprout feels alive */
+.idle-wave .sp-arm-r { animation: waveR .3s ease-in-out 4 alternate; }
+.idle-hop .sp-all { animation: jump .55s ease-in-out 1; }
+.idle-tap .sp-foot-r { animation: stepUp .18s ease-in-out 6 alternate; }
+.idle-lean .sp-all { animation: lean 1.6s ease-in-out 1; }
+@keyframes lean { 30%, 70% { transform: rotate(-10deg) translateX(-6px); } }
+.idle-look .sp-pupils { animation: look 1.6s ease-in-out 1; }
+@keyframes look { 25% { transform: translateX(-5px); } 60% { transform: translateX(5px); } }
+.idle-stretch .sp-all { animation: stretch 1.6s ease-in-out 1; }
+.idle-stretch .sp-arm-l { animation: waveL .8s ease-in-out 2 alternate; }
+.idle-stretch .sp-arm-r { animation: waveR .8s ease-in-out 2 alternate; }
+.sp-balloon { animation: bob 2.4s ease-in-out infinite; transform-origin: 178px 108px; }
+@keyframes bob { 50% { transform: rotate(6deg); } }
 body.calm .sprout .sp-all, body.calm .dancing .sp-all { animation-duration: 1.4s; animation-iteration-count: 1; }
+body.calm .sprout .sp-arm, body.calm .sprout .sp-foot, body.calm .sp-balloon { animation: none !important; }
+
+/* confetti */
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.confetti i { position: absolute; top: -20px; width: 10px; height: 14px; animation: confettiFall 2s ease-in forwards; }
+@keyframes confettiFall { to { transform: translate(var(--dx), 105vh) rotate(var(--r)); opacity: .9; } }
 
 /* ---------- speech bubble ---------- */
 .bubble {
@@ -601,6 +681,9 @@ body.calm .tap-sides .side.side-glow { animation: none; }
 .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 .shop-item { background: #fff; border: 3px solid var(--line); border-radius: 18px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 150px; }
 .shop-item.on { border-color: var(--green); background: #eefbe7; }
+.shop-item.afford { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(255,190,11,.25); }
+.shop-item.afford .shop-price { background: #fff1c2; }
+.shop-side .btn { margin-top: -6px; }
 .shop-icon { font-size: 2.6rem; }
 .swatch { width: 52px; height: 52px; border-radius: 50%; border: 3px solid rgba(0,0,0,.15); }
 .shop-name { font-weight: 700; font-size: .9rem; text-align: center; }

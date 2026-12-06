@@ -146,14 +146,14 @@ routes.hub = (app) => {
 
 /** The next thing to save up for: the cheapest item not yet owned (hats and extras first on a tie). */
 export function coinGoal(child) {
-  const order = { hat: 0, extra: 1, colour: 2, world: 3 };
+  const order = { hat: 0, extra: 1, dance: 1, colour: 2, world: 3 };
   const unowned = SHOP.filter((it) => it.price > 0 && !child.owned.includes(it.id))
     .sort((a, b) => a.price - b.price || order[a.type] - order[b.type]);
   if (!unowned.length) return { item: null };
   const affordable = unowned.filter((it) => it.price <= child.coins);
   if (affordable.length) {
     // the most exciting thing they can buy now, preferring hats and extras
-    const pickFrom = affordable.filter((it) => it.type === 'hat' || it.type === 'extra');
+    const pickFrom = affordable.filter((it) => it.type === 'hat' || it.type === 'extra' || it.type === 'dance');
     const list = pickFrom.length ? pickFrom : affordable;
     return { item: list[list.length - 1], ready: true, need: 0 };
   }

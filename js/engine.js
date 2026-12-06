@@ -6,7 +6,7 @@ import { go, session, onLeave } from './nav.js';
 import { save } from './store.js';
 import { speak, stopSpeech, isSpeaking } from './speech.js';
 import { sfx } from './sfx.js';
-import { sproutEl, bubble, setBubble, coinPill, overlay, closeOverlay, coinBurst, refreshCoins, say } from './ui.js';
+import { sproutEl, bubble, setBubble, coinPill, overlay, closeOverlay, coinBurst, refreshCoins, say, confetti } from './ui.js';
 import { dance, cheer } from './character.js';
 import { rec, chooseMode, recordItem, MODE_ICON, MODE_LABEL } from './adaptive.js';
 import { toolkitCard, toolkitSay } from './toolkit.js';
@@ -191,6 +191,7 @@ export function runActivity(app, { act, child }) {
       done = true;
       sfx.good();
       cheer(sproutWrap);
+      confetti(lastItem() ? 36 : 18);
       const praise = misses === 0 ? pick(PRAISE) : pick(PERSIST);
       const res = recordItem(child, act, { misses, hints, mode: item.mode });
       results.push({ misses, hints, mode: item.mode });
@@ -335,8 +336,10 @@ export function runActivity(app, { act, child }) {
         h('button', { class: 'btn btn-soft', onclick: () => go('activity', { id: act.id }) }, '🔁 Play again'),
       )), { cls: 'celebrate-overlay' });
     coinBurst(coins);
+    confetti(70);
     setTimeout(() => dance(sp), 200);
-    setTimeout(() => dance(sp), 2600);
+    setTimeout(() => dance(sp), 2700);
+    setTimeout(() => dance(sp), 5200);
     const endCue = breakDue ? 'Tap the big green button for a brain break.' : 'Tap the big green button to go back to your garden.';
     say(`${msg} You earned ${coins} coins. ${endCue}`);
     reminders = 0;

@@ -1,6 +1,6 @@
 // Shared UI pieces: top bar, Sprout, speech bubble, overlays and the background world.
 import { h, rand } from './util.js';
-import { sproutSVG } from './character.js';
+import { sproutSVG, dance } from './character.js';
 import { go, session } from './nav.js';
 import { getChild, settings } from './store.js';
 import { theme } from './theme.js';
@@ -17,7 +17,27 @@ export function say(text, force = false) {
 
 export function sproutEl(child, cls = '') {
   const w = child ? child.wearing : { hat: theme().id === 'christmas' ? 'hat-santa' : 'hat-none' };
-  return h('div', { class: 'sprout-wrap ' + cls, html: sproutSVG(w) });
+  const wrap = h('div', { class: 'sprout-wrap ' + cls, html: sproutSVG(w) });
+  // poke Sprout and Sprout does a silly dance
+  wrap.addEventListener('click', () => { sfx.boing(); dance(wrap); });
+  return wrap;
+}
+
+/** A burst of confetti from the top of the screen (skipped in calm mode). */
+export function confetti(n = 30) {
+  if (document.body.classList.contains('calm')) return;
+  const cols = ['#ff5d8f', '#ffbe0b', '#3a86ff', '#8bc34a', '#b388ff', '#ff7a59'];
+  const box = h('div', { class: 'confetti', 'aria-hidden': 'true' });
+  for (let i = 0; i < n; i++) {
+    box.append(h('i', { style: {
+      left: `${5 + Math.random() * 90}%`, background: cols[i % cols.length],
+      animationDelay: `${Math.random() * 0.35}s`, animationDuration: `${1.4 + Math.random() * 1.1}s`,
+      '--dx': `${Math.round((Math.random() - 0.5) * 220)}px`, '--r': `${Math.round(Math.random() * 720)}deg`,
+      borderRadius: i % 3 === 0 ? '50%' : '2px',
+    } }));
+  }
+  document.body.append(box);
+  setTimeout(() => box.remove(), 3000);
 }
 
 export function bubble(text, cls = '') {
